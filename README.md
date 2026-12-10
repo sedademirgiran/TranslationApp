@@ -1,5 +1,7 @@
 # EN-TR Sözlük
 
+English–Turkish dictionary and vocabulary learning app developed with Flutter (Dart), C#, ASP.NET Core Web API (.NET 10), Entity Framework Core and SQL Server, with Swagger and xUnit tests.
+
 İngilizce–Türkçe sözlük ve kelime öğrenme uygulaması. Aranan kelimenin Türkçe
 karşılıkları, İngilizce tanımları, okunuşu, sesli telaffuzu, örnek cümleleri ve
 eş/zıt anlamlıları tek ekranda gösterilir. Kelimeler deftere kaydedilir, bakılan
