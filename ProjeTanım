@@ -1,0 +1,613 @@
+# EN-TR Sözlük — İngilizce–Türkçe Sözlük ve Kelime Öğrenme Uygulaması
+
+**Proje dokümanı**
+Teknoloji seçimleri, mimari, veri modeli, ekranlar ve geliştirme süreci
+
+## 1. Proje özeti
+
+Bu proje, kullanıcıların İngilizce ve Türkçe kelimeleri arayabildiği;
+kelimelerin anlamlarını, telaffuzlarını, ses kayıtlarını, örnek
+cümlelerini ve eş/zıt anlamlılarını inceleyebildiği bir mobil sözlük ve
+kelime öğrenme uygulamasıdır. Uygulama yalnızca çeviri sunmakla
+kalmaz; kelime defteri, geçmiş ve günün kelimesi gibi kelime öğrenmeyi
+destekleyen kişisel özellikler de içerir.
+
+### Alınan temel kararlar
+
+| Konu | Karar |
+|---|---|
+| Uygulama adı | **EN-TR Sözlük** (paket kimliği: `com.seda.entrsozluk`) |
+| Platform | **Android odaklı.** Kod iOS'a açık tutulur (bkz. Bölüm 16) |
+| Çeviri kaynağı | **Wiktionary** (anlama göre ayrılmış, editörlerin girdiği karşılıklar); karşılık yoksa **MyMemory Translation API**. İkisi de anahtarsız ve ücretsiz |
+| Sözlük servisi | **Free Dictionary API** (İngilizce tanım, IPA, örnek, synonym/antonym) |
+| Telaffuz kaydı | **Wikimedia Commons** (Wiktionary sayfasındaki insan sesi kaydı, MP3) |
+| Kullanıcı girişi | **Yok.** İlk açılışta yalnızca kullanıcının adı sorulur ve hitap için kullanılır |
+| Çalışma ortamı | **Yerel.** Backend, SQL Server ve uygulama geliştiricinin bilgisayarında (emülatör) çalışır; bulut sunucusu yoktur |
+| Yayın | Kaynak kod GitHub'da herkese açık yayınlanır |
+| Sunum | Slaytlarda ekran görüntüleri, demoda emülatörde canlı gösterim |
+| Kelime kaydetme | Ayrı "Favoriler" yok; kelimeler **Defterim**'e kaydedilir. Defterim'de bakılan kelimelerin **Geçmiş**'i de bulunur |
+
+## 2. Özellikler
+
+- İngilizce → Türkçe ve Türkçe → İngilizce kelime arama
+- Kelimenin Türkçe karşılıkları (varsa alternatifleriyle) ve İngilizce tanımı (definition)
+- Telaffuzun fonetik gösterimi (IPA) ve ses dinleme (ses dosyası yoksa cihazın metin okuma özelliği ile)
+- Örnek cümleler (Free Dictionary API'den İngilizce örnekler)
+- Eş anlamlılar (synonyms) ve varsa zıt anlamlılar (antonyms)
+- Kelime türü (noun, verb, adjective vb.)
+- **Defterim:** kelimeleri deftere kaydetme (günün kelimesi dahil) ve kaydedilenleri listeleme
+- **Geçmiş:** bir kez bakılan her kelimeyi Defterim içinde tekrar görebilme
+- Günün kelimesi
+- Kişiselleştirilmiş hitap ("Merhaba Seda, bugün 5 kelime aradın" gibi)
+- **Okunuş rehberi:** Alt çubuktaki Okunuş sekmesinde İngilizcenin 46 sesi takvim benzeri bir tabloda; her ses IPA sembolü, Türkçe okunuş ipucu, örnek kelimeler ve yalnızca o sesin kaydını çalan dinleme düğmesiyle. Kelime detayında ve günün kelimesinde okunuşa dokununca o kelimenin sesleri tek tek açıklanır. Türkçede olmayan sesler (θ, ð, æ, ə, ŋ, w, r…) ayrıca işaretlenir
+
+## 3. Teknoloji kararları
+
+| Katman / Amaç | Teknoloji | Kullanım |
+|---|---|---|
+| Mobil uygulama | Flutter + Dart (güncel stable sürüm) | iOS ve Android için ortak mobil kod tabanı |
+| Mobil geliştirme ortamı | Visual Studio Code + Flutter/Dart eklentileri | Flutter/Dart kodu ve arayüz geliştirme |
+| Backend | C# + ASP.NET Core Web API (.NET 10 LTS, destek Kasım 2028'e kadar) | İş mantığı, endpointler ve harici API çağrıları |
+| Backend IDE | Visual Studio 2026 Community (.NET 10 için gerekli; VS 2022 desteklemez) | Web API geliştirme ve hata ayıklama |
+| ORM | Entity Framework Core (code-first + migrations) | C# sınıflarından veritabanı tablolarının üretilmesi |
+| Veritabanı | SQL Server 2025 LocalDB (yerel) | Defter, geçmiş, kelime önbelleği, günün kelimesi |
+| API iletişimi | REST / HTTP / JSON | Flutter ↔ backend ve backend ↔ harici servisler |
+| API dokümantasyonu/test | Swagger (OpenAPI) | Endpointlerin elle test edilmesi |
+| Versiyon kontrolü | Git + GitHub | Kod takibi |
+
+### Flutter tarafında kullanılan paketler
+
+| Paket | Amaç | Neden bu seçildi |
+|---|---|---|
+| `http` | Backend'e HTTP istekleri | Resmî Dart paketi; birkaç basit GET/POST/DELETE için yeterli |
+| `provider` | State yönetimi | Flutter belgelerinde önerilen, öğrenmesi en kolay yaklaşım |
+| `just_audio` | Ses dosyası (mp3) oynatma | URL'den ses çalmayı tek satırla yapar |
+| `flutter_tts` | Ses dosyası olmayan kelimeler için cihazın metin okuma özelliği | Android ve iOS'ta çalışır |
+| `shared_preferences` | Kullanıcı adı, tema, son seçilen dil yönü gibi cihazda tutulan ayarlar | Basit anahtar–değer saklama |
+
+Tüm paketler Android ve iOS'u destekler.
+
+> **Platform notu:** Uygulama Windows'ta geliştirildiği için birincil test
+> ortamı **Android emülatörü**dür (gerçek Android telefonda da çalışır, bkz. Bölüm 10). Flutter kodu iOS ile ortaktır; aynı proje
+> bir Mac'te iOS simülatöründe çalıştırılabilir (bkz. Bölüm 16).
+
+## 4. Uygulama mimarisi ve veri akışı
+
+Veri akışı:
+
+**Flutter (Android emülatörü) → yerel ASP.NET Core Web API → (önbellek: yerel SQL Server) → Free Dictionary API + Wiktionary (+ MyMemory)**
+
+Uygulama yerelde çalışsa da harici servislere erişim için bilgisayarın
+internete bağlı olması gerekir. Daha önce aranmış kelimeler önbellekten
+geldiği için internet yokken de gösterilebilir.
+
+### 4.1 İngilizce → Türkçe arama
+
+1. Kullanıcı Flutter arayüzünde İngilizce bir kelime arar.
+2. Flutter, backend'e istek gönderir (`GET /api/words/lookup?text=bank&from=en&to=tr`).
+3. Backend kelimeyi normalize eder (bkz. 4.3) ve önce `WordCache` tablosuna bakar.
+   Kayıt varsa ve 30 günden yeniyse harici servise gidilmez (adım 6'ya geçilir).
+4. Kayıt yoksa veya eskiyse üç çağrı paralel yapılır:
+   - **Free Dictionary API:** tanım, IPA, kelime türü, İngilizce örnek, synonym/antonym
+   - **Telaffuz kaydı:** kelimenin Wiktionary sayfasındaki `{{audio|en|en-us-book.ogg}}` dosyası bulunur ve
+     Wikimedia Commons'taki MP3 adresine çevrilir (bkz. 5.5). Kayıt yoksa uygulama cihazın metin okuma motorunu kullanır.
+   - **Wiktionary:** anlam başına Türkçe çeviriler; her anlamın ilk karşılığı alınır (ör. book → kitap, yer ayırma).
+     Aynı anda **MyMemory**'ye de sorulur: önerisi Wiktionary listesinde de varsa o karşılık başa alınır
+     (fast → hızlı); Wiktionary'de karşılık yoksa MyMemory'nin ayıklanmış sonuçları kullanılır (bkz. 5.3).
+5. Hiçbir kaynak Türkçe karşılık vermezse (ya da yalnızca kelimenin kendisini geri verirse) kelimenin
+   eş anlamlıları çevrilir (glum → umutsuz; bkz. 5.3).
+6. Backend yanıtları tek bir response modelinde (DTO) birleştirir ve önbelleğe yazar.
+   Harici servislere ulaşılamazsa ve eski bir önbellek kaydı varsa o kayıt kullanılır.
+   Servis çok fazla istek nedeniyle geçici olarak yanıt vermiyorsa (HTTP 429 ya da günlük kota)
+   kullanıcıya "Servis şu an yoğun, biraz bekleyip tekrar deneyin" mesajı gösterilir.
+7. Arama, ilk Türkçe karşılıkla birlikte `SearchHistory` tablosuna eklenir (önbellekten gelse de) ve yanıt
+   Flutter'a döner. Karşılık geçmişte de tutulduğu için önbellek kaydı silinse bile Geçmiş listesi eksiksiz görünür.
+
+### 4.2 Türkçe → İngilizce arama
+
+Free Dictionary API yalnızca İngilizce kelimeler için veri sağlar; Türkçe
+bir kelimenin tanımı, IPA'sı veya örnek cümlesi buradan alınamaz.
+Bu nedenle akış farklıdır:
+
+1. Türkçe kelimenin Wiktionary maddesindeki tanımlardan İngilizce karşılıklar alınır (ör. "kitap" → "book", "yüz" → "hundred, face, surface").
+   Tanım cümlesindeki bağlantılar karşılık sayılmaz; yalnızca bağlantılardan oluşan liste öne alınır
+   ("Between hot and cold; warm, tepid, mild" → ılık: warm, tepid, mild). Madde yoksa MyMemory kullanılır (`langpair=tr|en`).
+2. Kullanıcıya İngilizce karşılıkların listesi gösterilir.
+3. Kullanıcı bir karşılığa dokunduğunda o İngilizce kelime için 4.1'deki detay akışı çalışır.
+
+### 4.3 Kelime normalizasyonu (Türkçe karakter tuzağı)
+
+- Arama metni `Trim()` edilir, boş/uzun girişler reddedilir.
+- İngilizce kelimeler `ToLowerInvariant()` ile küçültülür. Bilgisayar Türkçe
+  kültürde çalıştığı için `"IRON".ToLower()` sonucu `"ıron"` olur ve arama bozulurdu.
+- Türkçe kelimeler `ToLower(new CultureInfo("tr-TR"))` ile küçültülür
+  (`"İSTANBUL"` → `"istanbul"`, `"IŞIK"` → `"ışık"`).
+- Normalizasyon yalnızca backend'de yapılır; Flutter metni olduğu gibi gönderir.
+
+### 4.4 Kullanıcı adı ve kişiselleştirme
+
+- Giriş/kayıt sistemi yoktur. Uygulama ilk açıldığında bir **karşılama ekranı** kullanıcının adını sorar.
+- Ad cihazda `shared_preferences` ile saklanır; backend'e gönderilmez.
+- Kullanım yerleri: ana sayfa selamlaması ("Günaydın, Seda"), boş defter ekranı ("Defterin henüz boş Seda, bir kelime ara!"), günün kelimesi kartı.
+- Ad, Ayarlar ekranından değiştirilebilir.
+- Uygulama tek kullanıcılı olduğu için defter ve geçmiş verileri bir kullanıcıya bağlanmaz.
+
+### 4.5 Güvenlik kararları
+
+- Kullanılan harici servisler anahtar gerektirmez; depoda gizli bilgi bulunmaz.
+- MyMemory'nin daha yüksek günlük limiti için kullanılabilen e-posta parametresi (`de=`) ve Azure
+  kullanılırsa Azure anahtarı yalnızca backend'de **User Secrets** ile tutulur; `appsettings.json`
+  içine yazılmaz ve GitHub'a gönderilmez.
+- Wiktionary isteklerindeki `User-Agent` yalnızca uygulamayı tanıtır; kişisel bilgi içermez.
+- Girişsiz ve yerel çalışan bir uygulama olduğu için backend yalnızca yerel ağda çalıştırılır.
+  HTTP (şifresiz) bağlantıya yalnızca debug derlemesinde izin verilir.
+
+### 4.6 Okunuş rehberi (IPA)
+
+Sözlükler okunuşu `/θɪŋk/` gibi IPA ile yazar, ancak Türkçe konuşan bir kullanıcı için θ, æ, ə ya da ŋ
+sembollerinin nasıl okunduğu belirsizdir. EN-TR Sözlük okunuşu yalnızca göstermez, öğretir:
+
+- **Veri:** İngilizcenin 46 sesi (12 ünlü, 8 ikili ünlü, 26 ünsüz) uygulamanın içinde Dart sabiti olarak
+  tutulur (`lib/data/phonemes.dart`). Her ses için sembol, Türkçedeki en yakın ses, Türkçe okunuş ipucu,
+  sesi veren harfleri işaretlenmiş örnek kelimeler ve "Türkçede yok" bilgisi bulunur. Backend ve internet gerekmez.
+- **Ayrıştırma (`core/ipa.dart`):** Kelimenin okunuşu seslere ayrılır. En uzun eşleşme önce denenir
+  (`tʃ`, `aɪ`, `iː` tek ses sayılır); vurgu (ˈ ˌ), hece noktası ve parantez ses değildir ve iki sembolü
+  birleştirmez. Free Dictionary'nin kullandığı Wiktionary ve Amerikan yazımları aynı sese bağlanır
+  (ɹ → r, oʊ → əʊ, ɛ → e, ɝ → ɜː, ɚ → ə).
+- **Dinleme (yalnızca ses):** Dinle düğmesi örnek kelimeyi değil, sesin kendisini çalar. Kayıtlar
+  Wikimedia Commons'taki Uluslararası Fonetik Alfabe ses örnekleridir; uygulamaya MP3 olarak gömülüdür
+  (`assets/ipa/audio/`, 40 dosya, ~1,4 MB), internet gerekmez. İkili ünlülerin (eɪ, aɪ…) tek kaydı
+  olmadığı için iki ünlünün kaydı art arda çalınır; bu durum ekranda belirtilir. Örnek kelimeye
+  dokunulunca kelime detayı açılır ve kelimenin kendi telaffuzu orada dinlenir.
+- **Lisans ve atıf:** Kayıtların 37'si CC BY-SA 3.0, 2'si CC0, 1'i kamu malıdır. Her dosyanın adı,
+  yazarı ve lisansı `lib/data/ipa_credits.dart` içinde tutulur ve rehberin sonunda listelenir.
+- **Veri doğruluğu:** Her sesin örnek kelimelerinin gerçekten o sesi içerdiği otomatik testle doğrulanır.
+  `tool/fetch_example_ipa.dart` 109 örnek kelimenin okunuşunu Wiktionary'den alıp
+  `test/fixtures/example_ipa.json` dosyasına yazar; `test/ipa_data_test.dart` her ses için bu
+  okunuşları ayrıştırıp sesin geçtiğini denetler (ör. "think" /θɪŋk/ içinde θ). Ayrıca her sesin
+  kaydının uygulamada bulunduğu ve lisans bilgisinin eksiksiz olduğu test edilir. Tureng gibi ticarî
+  sözlüklerin verisi kullanılmamıştır: herkese açık API'leri ve kullanım izinleri yoktur, sayfaları
+  otomatik erişime kapalıdır. Bunun yerine açık lisanslı kaynaklar (Wiktionary, Wikimedia Commons) seçilmiştir.
+- **Erişim:** Alt gezinme çubuğundaki **Okunuş** sekmesi, ana sayfadaki "Okunuş rehberi" kartı,
+  günün kelimesinin okunuşu ve kelime detayındaki okunuş. Okunuşa dokununca o kelimedeki sesler
+  sırayla açıklanır (think → θ, ɪ, ŋ, k; üçü Türkçede yok).
+- **Görünüm:** Rehber varsayılan olarak **tablo** (takvim benzeri) görünümündedir: her grup lacivert
+  başlık bantlı bir kart, her ses numaralı bir gün hücresidir (sembol + örnek kelime). Türkçede olmayan
+  sesler renkli hücrededir. **Liste** görünümüne geçildiğinde her ses ipucu ve örnekleriyle kart olarak gösterilir.
+
+## 5. Harici API'ler
+
+### 5.1 Free Dictionary API (İngilizce sözlük verisi)
+
+İngilizce kelimeler için tanım, fonetik bilgi (IPA), kelime türü,
+örnek cümle, eş anlamlı ve bazı kelimelerde zıt anlamlı bilgisi
+sağlar. Ücretsizdir, anahtar gerektirmez.
+
+- Dokümantasyon: <https://dictionaryapi.dev/>
+- Örnek istek: `GET https://api.dictionaryapi.dev/api/v2/entries/en/bank`
+- Her kelimede tüm alanlar bulunmaz; özellikle örnek cümle sık sık boş gelir.
+- Yanıttaki ses adresleri (`api.dictionaryapi.dev/media/…mp3`) 403/404 döndürdüğü için kullanılmaz;
+  telaffuz Wikimedia Commons'tan alınır (bkz. 5.5). Bu adresi taşıyan eski önbellek kayıtları otomatik yenilenir.
+- Bulunamayan kelimede 404 döner; backend bunu "kelime bulunamadı" yanıtına çevirir.
+- Gönüllü bir projedir, zaman zaman yavaşlayabilir: önbellek bu yüzden önemlidir.
+- Veri Wiktionary kaynaklıdır (CC BY-SA); kaynak uygulamanın Ayarlar › Kaynaklar ve lisanslar sayfasında belirtilir.
+
+### 5.2 Wiktionary (çeviri)
+
+Free Dictionary'nin de kaynağı olan, gönüllü editörlerin yazdığı açık sözlüktür.
+İngilizce maddelerde her anlam için ayrı bir çeviri tablosu, Türkçe maddelerde
+İngilizce tanımlar bulunur. Anahtar gerektirmez; içerik CC BY-SA lisanslıdır.
+
+- Örnek istek: `GET https://en.wiktionary.org/w/index.php?action=raw&title=book` (sayfanın ham metni)
+- Çok anlamlı maddelerde çeviriler ayrı bir alt sayfadadır (`book/translations`); backend gerektiğinde onu da okur.
+- EN → TR: çeviri tablolarındaki `Turkish` satırları okunur. Önce her kelime türünün ilk anlamı alınır,
+  böylece ana anlam başta olur ve farklı anlamlar listede yer alır (book → kitap, yer ayırma, albüm…).
+  Parser ayrıca ilk (ana) anlamın tablosunda Türkçe karşılık olup olmadığını bildirir: "assist" maddesinde
+  "to help" tablosunda Türkçe yoktur, bulunan tek karşılık futboldaki "asist"tir (bkz. 5.3).
+- TR → EN: Türkçe maddenin tanım satırlarındaki İngilizce kelimeler alınır (ilk tanımdan en çok 3, sonrakilerden birer).
+  Noktalı virgülle ayrılmış bölümlerden yalnızca bağlantılardan oluşanlar öne alınır; açıklama cümlesindeki
+  bağlantılar sona kalır (ılık → warm, tepid, mild; "hot" ve "cold" değil).
+- Wikimedia kuralları gereği istekler uygulamayı tanıtan bir `User-Agent` ile gönderilir.
+- **Ölçüm (80 İngilizce, 24 Türkçe kelime; eş anlamlı grupları ve çok anlamlı kelimeler):** ana karşılığın
+  doğru olma oranı yalnızca MyMemory ile EN → TR %87, TR → EN %83 iken Wiktionary + MyMemory çapraz
+  kontrolüyle EN → TR %96, TR → EN %100'dür. MyMemory'nin yanlışları (start → "tedavimi",
+  book → "rezervasyon", yüz → "one hundredth", yaz → "++") düzelir.
+
+### 5.3 MyMemory Translation API (çapraz kontrol ve yedek)
+
+Her çeviride Wiktionary ile aynı anda sorulur ve iki görevi vardır:
+- **Çapraz kontrol:** Wiktionary anlamları tarih sırasıyla verir ("fast" → "berk, hızlı"). MyMemory'nin önerdiği
+  karşılık Wiktionary listesinde de varsa, iki kaynağın uzlaştığı bu karşılık başa alınır ("hızlı").
+  MyMemory'nin yanlış önerileri Wiktionary listesinde olmadığı için sıralamayı bozmaz.
+  Karşılaştırmada düzeltme işareti dikkate alınmaz: Wiktionary'deki "âdil" ile MyMemory'nin "adil"i aynı
+  karşılık sayılır (fair → adil).
+- **Ana anlam kontrolü:** Wiktionary'de kelimenin ilk anlamının Türkçe karşılığı girilmemişse listede yalnızca
+  yan anlamlar kalır. Bu durumda MyMemory'nin ilk önerisi başa alınır (assist → yardımcı olmak, asist).
+- **Yedek:** Wiktionary'de Türkçe karşılığı hiç girilmemiş kelimelerde ya da Wiktionary'ye ulaşılamazsa sonuçları kullanılır.
+- **Eş anlamlı yedeği:** İki kaynak da karşılık vermezse ya da yalnızca kelimenin kendisini geri verirse
+  ("glum" → "glum"), kelimenin ilk iki eş anlamlısı çevrilip en çok 3 karşılık gösterilir (glum → umutsuz).
+  Eş anlamlı yoksa "A; B; C" biçimindeki kısa tanımlar kullanılır.
+- **Ayıklama (`TranslationRanker`):** "na", "undefined" ve tek harfli sonuçlar atılır; çekim ekli Türkçe
+  biçimler ("-dır", "-lar/-ler", "-ınız" gibi) yalın karşılıkların arkasına düşürülür.
+Ücretsiz, hesap ve anahtar gerektirmeyen bir çeviri servisidir. Hem
+makine çevirisi hem de insan çevirilerinden oluşan bir çeviri belleği kullanır.
+
+- Dokümantasyon: <https://mymemory.translated.net/doc/spec.php>
+- Örnek istek: `GET https://api.mymemory.translated.net/get?q=bank&langpair=en|tr`
+- Yanıtta `responseData.translatedText` ana karşılığı, `matches` listesi alternatif karşılıkları verir.
+  Alternatifler gürültülü olabilir (çeviri belleğinde "big" → "büyük değil", "vast" → "VAST 12" gibi kayıtlar vardır):
+  backend tekrarları ayıklar; rakam/simge içeren, olumsuzluk ekleyen ve cümle parçası olan sonuçları eler, en fazla 5 karşılık gösterir.
+- Günlük karakter limiti vardır (anonim kullanımda düşük, e-posta parametresiyle daha yüksek).
+  Tek kelimelik aramalar ve önbellek sayesinde ders projesi için yeterlidir. Limit dolduğunda backend
+  "Servis şu an yoğun" mesajı döner (HTTP 503).
+- **Sınırlamalar:** Karşılıklar kelime türüne göre gruplanmaz; çift dilli örnek cümle sağlamaz.
+
+### 5.4 Alternatif çeviri kaynağı: Azure AI Translator
+
+Ücretli ve daha kapsamlı bir sözlük verisi istendiğinde Azure AI Translator'ın *Dictionary Lookup*
+(kelime türüyle birden çok karşılık) ve *Dictionary Examples* (çift dilli örnek
+cümle) endpointleri kullanılabilir. Azure hesabı ve anahtar gerektirir
+(öğrenciler için Azure for Students, ücretsiz F0 katmanı).
+
+Backend'de çeviri kaynakları `ITranslationClient` arayüzünün arkasındadır; sıralamayı
+`FallbackTranslationClient` birleştirir (Wiktionary listesi, MyMemory ile çapraz kontrol ve yedek). Azure için
+`AzureTranslatorClient` yazılıp `AddInfrastructure()` içindeki kayıt değiştirilir; uygulamanın geri kalanı değişmez.
+
+### 5.5 Telaffuz kaydı: Wiktionary / Wikimedia Commons
+
+- **Kullanım:** İngilizce kelimelerin insan sesiyle telaffuzu.
+- **Yöntem:** `WikimediaAudioClient` kelimenin Wiktionary sayfasının ham metnini alır
+  (`w/index.php?action=raw&title=book`), English bölümündeki `{{audio|en|…}}` dosyalarından
+  önce ABD (`en-us-`), sonra İngiltere (`en-uk-`) kaydını seçer. Dosya adı Commons'taki MP3 adresine çevrilir:
+  `upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/En-us-book.ogg/En-us-book.ogg.mp3`
+  (klasör adı, dosya adının MD5 özetinin ilk bir ve iki karakteridir).
+- **Anahtar:** Gerekmez. İstekler kişisel bilgi içermeyen genel bir User-Agent ile yapılır.
+- **Eksik kayıt:** Kaydı olmayan kelimede `audioUrl` boş döner; uygulama cihazın metin okuma motoruyla seslendirir.
+- **Lisans:** Kayıtların çoğu CC BY-SA; yazarlar Commons'taki dosya sayfalarında, kaynak uygulamanın
+  Ayarlar › Kaynaklar ve lisanslar sayfasında belirtilir.
+
+> **Eksik veri:** Eksik alanlar arayüzde ilgili bölüm hiç gösterilmeyerek
+> gizlenir; tamamen bulunamayan kelimede kullanıcıya açık bir mesaj
+> gösterilir.
+
+## 6. Veri modeli
+
+Kullanıcı girişi olmadığı için `Users` tablosu yoktur; uygulama tek kullanıcılıdır.
+
+| Tablo | Alanlar | Not |
+|---|---|---|
+| `NotebookEntries` | Id, Word, Language, Translation, CreatedAt | Defterim'e kaydedilen kelimeler; (Word, Language) benzersiz |
+| `SearchHistory` | Id, Query, FromLang, ToLang, Translation, SearchedAt | Bakılan kelimeler ve ilk karşılıkları; Defterim → Geçmiş bölümünde gösterilir |
+| `WordCache` | Id, Word, FromLang, ToLang, ResponseJson, CachedAt | Harici API yanıtlarının önbelleği; (Word, FromLang, ToLang) benzersiz |
+| `DailyWords` | Id, Word, OrderNo | Günün kelimesi için önceden hazırlanmış kelime listesi (seed) |
+
+**Önbellek kuralları (`WordCache`):**
+
+- `(Word, FromLang, ToLang)` üzerinde **benzersiz index** bulunur; kayıt her zaman tam eşleşmeyle
+  aranır (`LIKE '%...%'` kullanılmaz). Bu sayede tablo büyüse de arama süresi milisaniyeler düzeyinde kalır.
+- Bir kelime detayı yaklaşık 5–20 KB'tır; tek kullanıcılı kullanımda toplam boyut onlarca MB'ı geçmez
+  (SQL Server Express/LocalDB veritabanı sınırı 10 GB).
+- `CachedAt` 30 günden eskiyse kayıt harici servisten yeniden alınıp güncellenir. Yenileme
+  başarısız olursa (internet yok, servis kapalı) eski kayıt gösterilmeye devam eder.
+- Önbellek kendiliğinden yenilendiği için uygulamada temizleme seçeneği yoktur. Bakım için `DELETE /api/cache`
+  (Swagger) `WordCache` tablosunu boşaltır; defter ve geçmiş etkilenmez.
+
+**Günün kelimesi:**
+
+- Free Dictionary API rastgele kelime vermez; bu yüzden kendi kelime listemiz kullanılır.
+- Liste ~365 orta seviye (B1–C1) İngilizce kelimeden oluşur ve proje kapsamında hazırlanır
+  (telifli hazır listeler herkese açık depoya konmaz). EF Core seed verisi olarak veritabanına yüklenir.
+- Listeye yalnızca Free Dictionary API'de tanımı ve IPA'sı bulunan kelimeler alınır
+  (liste hazırlanırken her kelime bir kez test edilir).
+- Seçim kuralı: `sıra = (bugün − başlangıç tarihi).Gün % kelime sayısı`. Gün boyunca aynı kelime
+  gösterilir, her gün bir sonrakine geçilir, liste bitince başa dönülür. Rastgele seçim ve
+  günlük zamanlanmış iş gerekmez.
+- `GET /api/words/daily` kelimenin detayını normal arama akışıyla (önbellek dahil) alır.
+  Kartın ana sayfada görünmesi geçmişe **yazılmaz**; kullanıcı karta dokunup detayı açtığında
+  kelimeye bakmış sayılır ve geçmişe eklenir.
+- Ana sayfa kartı: kelime, IPA, Türkçe karşılık, kısa tanım, ses butonu ve **"Deftere kaydet"** butonu;
+  karta dokununca kelime detayı açılır.
+
+**Defterim ve Geçmiş kuralları:**
+
+- Kelime detayındaki kaydet butonu (yer imi simgesi) kelimeyi `NotebookEntries` tablosuna ekler; tekrar basılırsa çıkarır.
+- Geçmiş, `SearchHistory` kayıtlarından oluşur. Aynı kelime birden çok kez bakıldıysa listede bir kez,
+  en son bakılma tarihiyle görünür.
+- Geçmişteki bir kelime tek dokunuşla deftere kaydedilebilir; kaydırarak geçmişten silinebilir.
+
+## 7. Backend endpointleri
+
+| Metot | Yol | Açıklama |
+|---|---|---|
+| GET | `/api/words/lookup?text=&from=&to=` | Kelime detayı / çeviri |
+| GET | `/api/words/daily` | Günün kelimesi |
+| GET | `/api/notebook` | Defterim'deki kelimeler |
+| POST | `/api/notebook` | Deftere kaydet |
+| DELETE | `/api/notebook/{id}` | Defterden çıkar |
+| GET | `/api/history` | Geçmiş (her kelime bir kez, en yeni üstte) |
+| DELETE | `/api/history/{word}` | Bir kelimeyi geçmişten sil |
+| DELETE | `/api/history` | Geçmişi temizle |
+| DELETE | `/api/cache` | Kelime önbelleğini temizle (bakım, Swagger; defter ve geçmiş etkilenmez) |
+
+Hatalar ProblemDetails biçiminde, Türkçe başlıkla döner: 400 geçersiz istek,
+404 bulunamadı, 409 kelime zaten defterde, 503 harici servise ulaşılamadı.
+
+### Backend mimarisi: Clean Architecture
+
+Backend dört katmana ayrılmıştır; bağımlılıklar yalnızca içe doğru akar
+(Api → Application → Domain, Infrastructure → Application):
+
+| Katman | Sorumluluk | Örnekler |
+|---|---|---|
+| **Domain** | Entity'ler ve iş kuralları; hiçbir pakete bağlı değildir | `WordCacheEntry`, `NotebookEntry`, `WordText` (normalizasyon), `CachePolicy` (30 gün), `DailyWordSchedule` |
+| **Application** | Kullanım senaryoları, DTO'lar ve dış dünya için arayüzler (portlar) | `WordLookupService`, `NotebookService`, `HistoryService`, `IWordCacheRepository`, `ITranslationClient` |
+| **Infrastructure** | Arayüzlerin gerçek uygulamaları: veritabanı ve harici API'ler | `AppDbContext`, repository'ler, migration'lar, `FreeDictionaryClient`, `WiktionaryClient`, `MyMemoryClient`, `FallbackTranslationClient` |
+| **Api** | HTTP katmanı: ince controller'lar, Swagger, başlangıç ayarları | `WordsController`, `NotebookController`, `Program.cs` |
+
+SOLID karşılıkları:
+- **Tek sorumluluk:** İstek (`WiktionaryClient`, `MyMemoryClient`), ayrıştırma (`WiktionaryParser`, `MyMemoryResponse`), karşılık sıralama (`TranslationRanker`) ve kaynak seçimi (`FallbackTranslationClient`) ayrı sınıflardır.
+- **Açık/kapalı + bağımlılığın tersine çevrilmesi:** Servisler `ITranslationClient`, `IDictionaryClient` ve repository arayüzlerine bağlıdır. Çeviri kaynağı eklenir ya da değişirse yalnızca Infrastructure'daki kayıtlar değişir (Wiktionary bu şekilde, Application'a dokunmadan eklendi).
+- **Arayüz ayrımı:** Her tablo için ayrı, küçük repository arayüzü vardır.
+- Controller'lar yalnızca servis arayüzlerini çağırır; doğrulama ve iş kuralları Application/Domain katmanındadır.
+- Saat `TimeProvider` ile alınır; önbellek süresi ve günün kelimesi testlerde sabit tarihle denenir.
+
+Harici API'ler `IHttpClientFactory` ile typed client olarak kullanılır.
+`DictionaryApi.Tests` projesi (xUnit) Domain kurallarını, karşılık sıralamasını
+(gerçek API yanıt örnekleriyle) ve servis akışlarını (önbellek, eski veri, servis
+hatası, geçmiş, defter) test eder.
+
+## 8. Ekranlar
+
+- **Karşılama (ilk açılış):** Uygulamanın kısa tanıtımı ve "Sana nasıl hitap edelim?" ad giriş alanı. Ad kaydedildikten sonra bir daha gösterilmez.
+- **Ana sayfa:** Kişisel selamlama, dil yönü seçimi, kelime arama alanı, günün kelimesi,
+  son aramalar ve hızlı erişimler.
+- **Kelime detay:** Kelime, kelime türü, IPA, ses oynatma, Türkçe
+  karşılıklar, İngilizce tanım, örnekler, synonyms ve antonyms.
+  Synonym'e dokunulunca o kelimenin detayına gidilir.
+- **Defterim:** Üstte iki bölüm (sekme):
+  - **Kaydedilenler:** Deftere kaydedilen kelimeler; kelime, Türkçe karşılık ve kayıt tarihi. Dokununca detay açılır, kaydırınca defterden çıkar.
+  - **Geçmiş:** Bir kez bile bakılan tüm kelimeler, en yeni üstte. Dokununca detay açılır, yer imi simgesiyle deftere kaydedilir, kaydırınca geçmişten silinir.
+- **Okunuş (sekme):** Ünlüler, ikili ünlüler ve ünsüzler takvim benzeri tablolarda; her hücrede numara, sembol ve örnek kelime. Hücreye dokununca alttan açılan pencerede sembol, Türkçedeki en yakın ses (ör. ʃ ≈ ş), okunuş ipucu, harfleri işaretli örnek kelimeler (dokununca kelime detayı açılır) ve sesin kaydını çalan "dinle" düğmesi bulunur. Tablo/Liste geçişi, "Yalnızca Türkçede olmayanlar" süzgeci, renk açıklaması, okunuş işaretleri (ˈ ˌ ː . ( )) ve ses kayıtlarının kaynakları bölümleri vardır.
+- **Okunuş açıklaması:** Kelime detayında ya da günün kelimesinde okunuşa (/θɪŋk/) dokununca alttan açılan pencere kelimenin seslerini sırayla gösterir; her satırda sesin kaydı dinlenebilir, satıra dokununca sesin ayrıntısı açılır, "Tüm sesler" düğmesi rehbere götürür.
+- **Ayarlar:** Adı değiştirme, tema (açık/koyu), varsayılan dil yönü, geçmişi temizleme, "Kaynaklar ve lisanslar" (veri, ses kaydı ve yazı tipi kaynakları; ses kayıtlarının yazarları), "Hakkında" (sürüm ve sunucu).
+
+Alt gezinme çubuğunda dört sekme bulunur: **Ana sayfa, Defterim, Okunuş, Ayarlar**.
+Karşılama ve kelime detayı ekranları sekme değildir; üzerine açılan sayfalardır.
+
+Her ekranda **yükleniyor**, **hata** (internet yok, backend çalışmıyor),
+**boş** (defter boş, kelime bulunamadı) durumları tasarlanmıştır. Ekran okuyucu etiketleri
+eklenmiştir ve büyük yazı boyutunda (×1,6) taşma olmaz.
+
+## 9. Flutter arayüzünde kullanılan widget'lar
+
+| Widget | Kullanım |
+|---|---|
+| `Scaffold` | Ekranın temel iskeleti |
+| `AppBar` | Üst başlık ve aksiyonlar |
+| `SearchBar` / `TextField` | Kelime arama girişi ve ad girişi |
+| `SegmentedButton` | EN→TR / TR→EN dil yönü seçimi; rehberde Tablo / Liste geçişi |
+| `GridView` | Okunuş rehberinin takvim benzeri ses tablosu (sütun sayısı ekran genişliğine göre) |
+| `ExpansionTile` | Kaynaklar ve lisanslar sayfasında ses kayıtlarının dosya ve lisans listesi |
+| `AlertDialog` | Ad girişi, temizleme onayı ve logolu "Hakkında" penceresi |
+| `CustomPaint` | /ə/ logosunun çizimi (simgeyle aynı oranlar) |
+| `Container` / `Card` | Kelime bilgilerini gruplama |
+| `Row` / `Column` / `Wrap` | Yerleşim; `Wrap` synonym etiketleri için |
+| `Chip` | Synonym/antonym ve kelime türü etiketleri |
+| `ListView.separated` | Defter, geçmiş ve sonuç listeleri |
+| `IconButton` | Ses dinleme ve deftere kaydetme (yer imi) aksiyonları |
+| `NavigationBar` | Material 3 alt gezinme (Ana sayfa, Defterim, Okunuş, Ayarlar) |
+| `TabBar` / `TabBarView` | Defterim içinde Kaydedilenler / Geçmiş bölümleri |
+| `FutureBuilder` / `CircularProgressIndicator` | Yükleniyor durumu |
+| `SnackBar` | "Deftere kaydedildi", hata bildirimleri |
+| `Dismissible` | Kaydırarak defterden çıkarma / geçmişten silme |
+| `showModalBottomSheet` | Okunuş açıklaması ve tek sesin ayrıntı penceresi |
+| `FilterChip` / `ActionChip` | Rehberde "Türkçede olmayanlar" süzgeci; örnek ve eş anlamlı kelimeler |
+
+## 10. Yerel çalışma ortamı
+
+Tüm sistem tek bir Windows bilgisayarda çalışır:
+
+| Bileşen | Nerede çalışır | Adres |
+|---|---|---|
+| SQL Server | LocalDB (ilk bağlantıda kendiliğinden başlar) | `(localdb)\MSSQLLocalDB` |
+| Backend | Visual Studio veya `dotnet run` | `http://localhost:5000` (Swagger: `/swagger`); port `launchSettings.json` içinde sabitlenir |
+| Flutter uygulaması | Android emülatörü | Backend'e `http://10.0.2.2:5000` ile erişir |
+
+- **Emülatör adresi:** Emülatör içinde `localhost` emülatörün kendisidir;
+  bilgisayardaki backend'e `10.0.2.2` ile erişilir.
+- **HTTP kullanımı:** Yerel geliştirmede HTTPS sertifikası emülatörde güven
+  hatası verdiği için backend HTTP profiliyle çalıştırılır; Android'de
+  `android:usesCleartextTraffic="true"` (yalnızca debug) eklenir.
+- **Base URL** Flutter'da tek bir yapılandırma dosyasında tutulur (`lib/core/app_config.dart`).
+- **Gerçek Android telefon:** İki yol vardır (adımlar `KURULUM.md` içinde):
+  - **USB:** `adb reverse tcp:5000 tcp:5000` ile telefonun 5000 portu bilgisayara yönlendirilir;
+    uygulama `--dart-define=API_BASE_URL=http://localhost:5000` ile çalıştırılır.
+  - **Wi-Fi:** Backend `wifi` profiliyle (`http://0.0.0.0:5000`) başlatılır, Base URL bilgisayarın yerel IP'si
+    (ör. `http://192.168.1.20:5000`) olur ve Windows Güvenlik Duvarı'nda 5000 portu açılır.
+- **Sunum günü kontrol listesi:** backend açık ve Swagger yanıt veriyor (LocalDB'yi kendisi başlatır) →
+  internet bağlantısı var → emülatör açık → uygulama çalışıyor. Önbelleği dolu birkaç
+  örnek kelime hazır tutulursa internet sorunu yaşansa bile demo yapılabilir.
+
+## 11. Tasarım ve geliştirme yöntemi
+
+Arayüz tasarımı ve Flutter ekranları Visual Studio Code'da geliştirildi.
+Uygulamanın tamamı tek seferde yazılmak yerine görevler küçük parçalara ayrıldı:
+
+1. Önce tasarım dili, renk paleti, tipografi ve navigasyon belirlendi (sonuç: aşağıdaki "Klasik sözlük" görünümü).
+2. Klasör yapısı ve state yönetimi yaklaşımı sabitlendi (bkz. Bölüm 15).
+3. Karşılama ekranı ve ana sayfa oluşturulup çalıştırılarak kontrol edildi.
+4. Kelime detay ekranı ayrı bir görev olarak geliştirildi.
+5. Defterim ve diğer ekranlar eklendi.
+6. Arayüz, backend hazır olana kadar örnek (mock) verilerle çalıştırıldı.
+   Mock veri, backend'in döndüğü JSON ile **aynı yapıdadır**; uygulama
+   `--dart-define=USE_MOCK=true` ile bugün de backend'siz çalıştırılabilir.
+7. Backend endpointleri hazır olduğunda mock servis gerçek API servisiyle
+   değiştirildi (aynı arayüzü uygulayan iki sınıf).
+8. Yazılan kod incelendi; dosya yapısı, state yönetimi,
+   hata ve yüklenme durumları kontrol edildi ve testlerle doğrulandı.
+
+### Tasarım dili: "Klasik sözlük"
+
+Uygulama, basılı bir sözlük sayfasını hatırlatan sade bir görünüme sahiptir.
+Material 3 bileşenleri kullanılır; renkler ve yazı tipleri `core/app_theme.dart`
+içinde tek yerden tanımlanır.
+
+| Öğe | Karar |
+|---|---|
+| Zemin | Krem kâğıt rengi (`#FBF7EF`); kartlar ve giriş alanları bir ton açık, ince bej çerçeveli |
+| Ana renk | Lacivert (`#1F3A5F`): seçili düğmeler, numaralar, simgeler, günün kelimesi kartı |
+| Vurgu rengi | Bordo (`#8C2F39`): Türkçe karşılıklar, kelime türü, bölüm başlıkları |
+| Yazı tipi | Kelimeler ve başlıklar serif **Libre Baskerville** (açık lisanslı, Türkçe karakter destekli, uygulamaya gömülü); açıklamalar ve düğmeler sistem yazı tipi |
+| Kelime detayı | Büyük serif başlık kelime, okunuş ve italik kelime türü; numaralı tanımlar, sol çizgili italik örnek cümleler, çerçeveli eş anlamlı etiketleri |
+| Bölüm başlıkları | Aralıklı büyük harf ("GÜNÜN KELİMESİ") ve yanında ince çizgi |
+| Koyu tema | Gece mavisi zemin (`#14181F`), açık lacivert ve gül rengi vurgular |
+| Simge ve açılış | Lacivert zemin üzerinde krem şva **/ə/**, iki yanında bordo eğik çizgi ve altında açık bir sözlük: sözlüklerde okunuş /…/ arasında yazılır, ə İngilizcenin en sık sesidir ve Türkçede yoktur. Simgeler `tool/make_icons.ps1` ile üretilir; açılış ekranı krem zeminde aynı logo |
+
+## 12. Geliştirme adımları
+
+1. Hocanın proje beklentilerini ve zorunlu maddelerini kesinleştirme.
+2. ✅ Geliştirme ortamının kurulumu: Flutter, Android SDK + emülatör (Android Studio olmadan), .NET 10 SDK, Visual Studio 2026, SQL Server LocalDB (bkz. `KURULUM.md`).
+3. ✅ Uygulama adı: **EN-TR Sözlük**, paket kimliği: `com.seda.entrsozluk`.
+4. ✅ Free Dictionary API ve MyMemory'yi 15–20 örnek kelimeyle (çok anlamlı, Türkçe karakterli kelimeler dahil) tarayıcıdan test etme; dönen JSON yapılarını test örnekleri olarak kaydetme (`backend/DictionaryApi.Tests/Samples/`).
+5. Git deposunu, `.gitignore` dosyalarını ve proje klasör yapısını oluşturma; Flutter ve Web API projelerini boş halleriyle çalıştırma.
+6. ✅ Karşılama, ana sayfa, sonuç listesi ve kelime detay ekranlarını mock veriyle hazırlama (`--dart-define=USE_MOCK=true`).
+7. ✅ Backend DTO, servis ve endpoint tasarımını gerçek API yanıtlarına göre oluşturma (Clean Architecture, 4 katman).
+8. ✅ EF Core modelleri, migration ve SQL Server tablolarını oluşturma; günün kelimesi listesini seed etme.
+9. ✅ Backend'i geliştirme, birim testleri yazma ve Swagger ile test etme.
+10. ✅ Flutter uygulamasını backend'e bağlama (`10.0.2.2`, bkz. Bölüm 10).
+11. ✅ Defterim (kaydedilenler ve geçmiş) ve ayarlar işlemlerini tamamlama.
+12. ✅ Hata durumları, eksik API alanları, internet kesintisi, backend kapalıyken davranış, Türkçe karakterli aramalar ve ses oynatma testlerini yapma (backend 109, Flutter 77 otomatik test; okunuş rehberinin verisi Wiktionary okunuşlarıyla test edilir; emülatörde elle deneme).
+13. ✅ Teslim dokümantasyonu: README, kurulum adımları (`KURULUM.md`), MIT lisansı.
+14. GitHub'a herkese açık olarak yayınlama ve araştırma raporunu hazırlama.
+
+## 13. Uygulamanın kapsamı
+
+Uygulamada bulunan özellikler:
+
+- Karşılama ekranı ve kişisel hitap
+- Günün kelimesi
+- Kelime arama (EN→TR ve TR→EN)
+- İngilizce tanım
+- Türkçe karşılıklar (varsa alternatifleriyle)
+- Fonetik telaffuz
+- Ses (dosya yoksa metin okuma)
+- Örnek cümleler
+- Eş/zıt anlamlılar
+- Okunuş rehberi ve kelime okunuşunun ses ses açıklanması
+- Defterim: deftere kaydetme (günün kelimesi dahil) ve geçmiş
+
+### Kelime defterini genişletme olanakları
+
+Defter bilinçli olarak sade tutulmuştur. Mevcut yapı üzerine eklenebilecek,
+uygulamayı benzerlerinden ayıracak özellikler:
+
+- **Akıllı öneri:** 3 kez bakılan kelime için "Bu kelimeyi deftere ekleyelim mi?" önerisi (geçmiş verisi zaten tutuluyor).
+- **Kişisel bağlam:** Kaydederken "Nerede karşılaştın?" ve "Kendi cümleni yaz" alanları.
+- **Tekrar:** Önbellekteki veriden üretilen sorular (dinle-yaz, tanımdan bul, boşluk doldur, eş anlamlıyı bul) ve
+  Leitner kutu sistemi (1–2–4–8–16 gün); ana sayfada "Bugün tekrar edilecek X kelimen var" hatırlatması.
+- **İlerleme:** Öğrenilen kelime sayısı, üst üste gün serisi, doğru/yanlış oranı.
+
+Bu özellikler için `NotebookEntries` tablosuna sonradan alan eklenmesi (Box, NextReviewAt, Context,
+PersonalSentence vb.) yeterlidir; mevcut yapı değişmez.
+
+## 14. Teslim
+
+- Kaynak kod, kurulum adımları ve ekran görüntüleri GitHub deposunda yer alır.
+- A4 formatında en az 10 sayfalık araştırma raporu, hocanın belirlediği biçim ve kaynakça
+  standardına göre hazırlanır.
+
+## 15. Proje klasör yapısı
+
+```text
+TranslationApp/
+├── mobile_app/                 # Flutter + Dart uygulaması
+│   ├── lib/
+│   │   ├── core/               # app_config (base URL), tema, biçimlendirme, IPA ayrıştırıcı
+│   │   ├── models/             # WordDetail, NotebookEntry, HistoryItem vb. modeller
+│   │   ├── data/               # İngilizce sesler (IPA), Türkçe okunuş ipuçları, ses kaydı atıfları
+│   │   ├── services/           # api_service, mock_service, preferences_service, audio_service
+│   │   ├── state/              # provider sınıfları
+│   │   ├── screens/            # welcome, home, results, word_detail, notebook, ipa_guide, settings, sources
+│   │   └── widgets/            # tekrar kullanılan bileşenler
+│   ├── assets/ipa/audio/       # 46 sesin kayıtları (40 MP3, Wikimedia Commons) ve credits.json
+│   ├── tool/                   # fetch_example_ipa.dart: örnek kelimelerin Wiktionary okunuşlarını indirir
+│   │                           # make_icons.ps1: /ə/ uygulama simgesi, açılış logosu ve web simgeleri
+│   └── test/                   # birim ve arayüz testleri; fixtures/example_ipa.json
+├── backend/
+│   ├── DictionaryApi.slnx
+│   ├── DictionaryApi.Domain/          # Entities/, WordText, CachePolicy, DailyWordSchedule, Languages
+│   ├── DictionaryApi.Application/     # Abstractions/ (arayüzler), Dtos/, Services/, Common/
+│   ├── DictionaryApi.Infrastructure/  # Persistence/ (DbContext, Repositories, Migrations, seed)
+│   │                                  # ExternalServices/ (FreeDictionary, Wiktionary, WikimediaAudio, MyMemory, Fallback, TranslationRanker)
+│   ├── DictionaryApi.Api/             # Controllers/, Program.cs, appsettings.json
+│   └── DictionaryApi.Tests/           # xUnit testleri
+└── README.md                   # Kurulum ve yerel çalıştırma açıklamaları
+```
+
+## 16. iOS'ta çalıştırma (Mac'e taşıma)
+
+Proje Android odaklı geliştirilmiştir. Windows'ta iOS derlemesi yapılamaz, ancak
+yazılan Flutter kodu iOS için yeniden yazılmaz. iOS'a açık kalmak için:
+
+- Yalnızca iOS'u da destekleyen paketler seçilmiştir (pub.dev'de platform etiketleri kontrol edildi).
+- Base URL platforma göre seçilir ve tek yerde tutulur.
+- Android'e özgü kod (`android/` klasörü dışında platform kanalı vb.) yazılmaz.
+
+Proje daha sonra GitHub'dan bir Mac'e çekilip çalıştırılabilir.
+
+**Mac'te gerekenler:** Xcode (App Store), Flutter SDK, CocoaPods. Ardından:
+
+```text
+git clone <repo-adresi>
+cd mobile_app
+flutter pub get
+open -a Simulator
+flutter run
+```
+
+**Backend Mac'te nasıl çalışır:**
+
+| Seçenek | Açıklama |
+|---|---|
+| A) Backend Windows'ta kalır | Mac ve Windows aynı Wi-Fi'de; uygulamanın Base URL'si Windows bilgisayarın yerel IP'si olur. En az kurulum gerektiren yol |
+| B) Backend de Mac'te çalışır | .NET macOS'ta çalışır. SQL Server macOS'a doğrudan kurulmaz; Docker ile SQL Server container'ı çalıştırılır |
+
+**iOS'a özgü notlar:**
+
+- iOS simülatöründe `localhost` doğrudan bilgisayarı gösterir (`10.0.2.2` gerekmez). Base URL bu yüzden platforma göre seçilir.
+- HTTP ile yerel bağlantı için `ios/Runner/Info.plist` içine `NSAppTransportSecurity` → `NSAllowsLocalNetworking = true` eklenir.
+- Projede seçilen paketler (`http`, `just_audio`, `flutter_tts`, `shared_preferences`) iOS'u destekler.
+- Gerçek iPhone'a yüklemek için ücretsiz Apple ID ile Xcode'da imzalama yapılabilir (uygulama 7 gün geçerli kalır). App Store'a yayın bu projenin kapsamında değildir.
+
+## 17. GitHub'da yayınlama
+
+Depo herkese açık (public) yayınlanır. Kurallar:
+
+- Kullanılan harici servisler anahtar gerektirmediği için depoyu klonlayan herkes
+  ek hesap açmadan projeyi çalıştırabilir.
+- Kişisel bilgiler (ör. MyMemory e-posta parametresi) depoya yazılmaz; gerekirse
+  User Secrets ile `%APPDATA%\Microsoft\UserSecrets\` altında, proje klasörünün dışında tutulur.
+- `.gitignore`: Flutter için `build/`, `.dart_tool/`; .NET için `bin/`, `obj/`, `.vs/`, `*.user`.
+- **README.md** içeriği: proje tanıtımı, ekran görüntüleri, kullanılan teknolojiler,
+  kurulum ve yerel çalıştırma adımları, veri kaynakları ve atıflar.
+- **Atıf:** Free Dictionary API verisi Wiktionary kaynaklıdır (CC BY-SA); README'de ve
+  uygulamanın Ayarlar › Kaynaklar ve lisanslar sayfasında belirtilir.
+- **Lisans:** Proje kodu MIT lisanslıdır (`LICENSE`). Libre Baskerville yazı tipi SIL Open Font
+  License ile gelir (`mobile_app/assets/fonts/OFL.txt`). Okunuş rehberindeki ses kayıtları Wikimedia
+  Commons kaynaklıdır (CC BY-SA 3.0, CC0, kamu malı); dosya adları, yazarları ve lisansları
+  `mobile_app/assets/ipa/audio/credits.json` dosyasında ve uygulamanın Kaynaklar ve lisanslar sayfasında listelenir.
+  Kelime telaffuzları da Wikimedia Commons kayıtlarıdır (çoğu CC BY-SA); her kaydın yazarı Commons'taki dosya sayfasındadır.
+
+## 18. Sunum: arayüzlerin telefon formatında gösterilmesi
+
+Karar: **slaytlarda ekran görüntüleri + demoda canlı gösterim.**
+
+1. **Ekran görüntüleri (slaytlar):** Her ekranın görüntüsü proje dışındaki belgeler klasöründe tutulur
+   (açık ve koyu tema). `ekranlar.html` bunları telefon çerçevesi içinde yan yana gösterir;
+   slayt için hazır birleşik görsel `sunum-ekranlar.png`'dir.
+2. **Canlı demo:** Emülatör penceresi projeksiyona yansıtılır; emülatör zaten
+   telefon görünümündedir. Demo senaryosu: ad girişi →
+   kelime arama → detay → ses → okunuşa dokunup seslerin açıklaması → okunuş rehberi → deftere kaydetme → günün kelimesini kaydetme →
+   TR→EN arama → Defterim'de kaydedilenler ve geçmiş.
+3. **Güvence:** Demoda kullanılacak kelimeler önceden bir kez aranarak önbelleğe
+   alınır; internet sorunu olsa bile bu kelimeler gösterilebilir.

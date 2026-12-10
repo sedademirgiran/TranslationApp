@@ -1,0 +1,220 @@
+{{also|ýüz|ÿüz}}
+==Azerbaijani==
+{{az-variant|јүз|a-n=یوٚز|a-cls=یوز}}
+{{number box|az|100}}
+
+===Etymology===
+{{inh+|az|trk-oat|یوز|tr=yüz}}, from {{inh|az|trk-pro|*yǖŕ|t=hundred}}, cognate with {{cog|otk|𐰘𐰇𐰕|tr=yüz|t=hundred}}.
+
+===Pronunciation===
+* {{IPA|az|/jyz/}}
+* {{audio|az|LL-Q9292 (aze)-Allahverdi Verdizade-yüz.wav}}
+* {{audio|az|LL-Q9292 (aze)-Zexan2-yüz.wav|a=Tabriz}}
+
+===Numeral===
+{{head|az|numeral}}
+
+# {{cln|az|cardinal numbers}} {{l|en|hundred}}
+
+====Derived terms====
+{{col|az|sort=0
+|iki yüz<t:two hundred>
+|üç yüz<t:three hundred>
+|dörd yüz<t:four hundred>
+|beş yüz<t:five hundred>
+|altı yüz<t:six hundred>
+|yeddi yüz<t:seven hundred>
+|səkkiz yüz<t:eight hundred>
+|doqquz yüz<t:nine hundred>
+}}
+
+==Crimean Tatar==
+
+===Etymology 1===
+{{crh-variant|c=юз}}
+From {{inh|crh|trk-pro|*yǖŕ|t=hundred}}.
+
+====Numeral====
+{{head|crh|noun}}
+
+# {{cln|crh|cardinal numbers}} [[hundred]]
+
+====See also====
+* {{l|crh|eki yüz|t=two hundred}}
+* {{l|crh|üç yüz|t=three hundred}}
+* {{l|crh|dört yüz|t=four hundred}}
+* {{l|crh|beş yüz|t=five hundred}}
+* {{l|crh|altı yüz|t=six hundred}}
+* {{l|crh|yedi yüz|t=seven hundred}}
+* {{l|crh|sekiz yüz|t=eight hundred}}
+* {{l|crh|doquz yüz|t=nine hundred}}
+
+===Etymology 2===
+{{crh-variant|c=юзь}}
+From {{inh|crh|trk-pro|*yǖŕ|t=face}}.
+
+====Noun====
+{{head|crh|noun}}
+
+# [[face]]
+# [[surface]]
+
+=====Declension=====
+{{crh-decl|ü}}
+
+=====Synonyms=====
+* {{l|crh|bet}}
+
+===References===
+* {{R:crh:Luğatçıq}}
+
+==Salar==
+{{Wiktionary:Picture dictionary/slr:body}}
+
+===Etymology 1===
+From {{inh|slr|trk-pro|*yǖŕ}}.
+
+====Pronunciation====
+* {{IPA|slr|/jyz/}}
+
+====Noun====
+{{head|slr|noun}}
+
+# [[face]]
+
+====References====
+* {{R:slr:Lianyun|page=12}}
+* {{R:slr:Stroy|page=369}}
+* {{R:slr:MaWei|page=108}}
+
+===Etymology 2===
+From {{inh|slr|trk-pro|*yǖŕ}}.
+
+====Pronunciation====
+* {{IPA|slr|/jyz/}}
+
+====Numeral====
+{{head|slr|numeral}}
+
+# [[hundred]]
+
+====References====
+* {{R:slr:Stroy|page=369}}
+* {{R:slr:MaWei|page=115}}
+
+==Turkish==
+{{nomstub|tr}}
+{{number box|tr|100}}
+
+===Pronunciation===
+* {{IPA|tr|/jyz/}}
+* {{audio|tr|LL-Q256 (tur)-ToprakM-yüz.wav}}
+
+===Etymology 1===
+{{inh+|tr|ota|یوز|tr=yüz||hundred}}, from {{inh|tr|trk-oat|یوز|یُوزۡ|tr=yüz|t=hundred}}, from {{inh|tr|trk-cmn-pro|*yǖz|t=hundred}}, from {{inh|tr|trk-pro|*yǖŕ|t=hundred}}
+
+Cognate with {{cog|otk|𐰘𐰇𐰕|tr=yüz|t=hundred}}, {{cog|cv|ҫӗр|t=hundred}}, {{cog|kk|жүз|t=hundred}}, {{cog|ky|жүз|t=hundred}}, {{cog|tk|ýüz|t=hundred}}, {{cog|tyv|чүс|t=hundred}}, {{cog|uz|yuz|t=hundred}}, {{cog|sah|сүүс|t=hundred}}.
+
+====Numeral====
+{{head|tr|numeral}}
+
+# {{cln|tr|cardinal numbers}} [[hundred]]
+
+=====Usage notes=====
+* The indefinite article is not used:
+*: {{coi|tr|'''yüz''' lira|one '''hundred''' liras}}
+*: {{coi|tr|iki '''yüz''' lira|two '''hundred''' liras}}
+*: {{coi|tr|bin '''yüz''' lira|one thousand and one '''hundred''' liras}}
+
+=====Derived terms=====
+{{col3|tr|yüzlük|yüzde|yüzbaşı|yüzyıl|yüzlerce|iki yüz|üç yüz|dört yüz|beş yüz|altı yüz|yedi yüz|sekiz yüz|dokuz yüz|yüzbeşlik}}
+
+===Etymology 2===
+{{inh+|tr|ota|یوز|tr=yüz|t=face}}, from {{inh|tr|trk-oat|یوز|tr=yüz}}, from {{inh|tr|trk-pro|*yǖŕ|t=face}}.
+
+Cognate with {{cog|az|üz|t=face}}, {{cog|otk|𐰘𐰃𐰕|tr=yüz|t=face}}, {{cog|ky|жүз|t=face}}, {{cog|tk|ýüz|t=face, surface}}, {{cog|uz|yuz|t=face, cheek}}, {{cog|sah|сүүс|t=forehead}}.
+
+====Noun====
+{{tr-noun|ü|ler}}
+
+# {{lb|tr|anatomy}} [[face]]
+#: {{syn|tr|bet|beniz|sima|surat|çehre}}
+#: {{ux|tr|'''Yüz'''ümü [[yıkamak|yıkıyorum]], [[diş]]lerimi [[fırçalamak|fırçalıyorum]] ve [[kahvaltı]] ediyorum.|I wash my face, brush my teeth, and have breakfast.}}
+# [[lining]]
+# [[face]], [[surface]], [[cutting]] edge
+#: {{syn|tr|yüzey}}
+# [[side]], [[aspect]]
+# sense of [[shame]], [[shame]]
+#: {{coa|tr|ne yüzle?|how dare?}}
+# the blade of sharp tools
+# [[courage]], [[audacity]]
+#: {{syn|tr|cüret}}
+
+=====Declension=====
+{{tr-infl-noun-c|ü|poss=1|pred=1}}
+
+=====Derived terms=====
+{{col|tr
+|yeryüzü
+|yüz yüze
+|yüzey
+|yüzlemek
+|yüzleşmek
+|yüzlü
+|yüzsüz
+|yüzölçümü
+|yüzbeyüz
+|yüznumara
+|yüzükoyun
+|yüzüne vurmak
+|yüz tutmak
+|yüzü olmak
+|yüzü görmek
+|yüzü açılmak
+|yüzüstü
+|şeytan görsün yüzünü
+|ters yüz
+|yüz bulmak
+|yüz çevirmek
+|yüz göz olmak
+|yüz karası
+|yüz sürmek
+|yüz vermek
+|yüzüne gülmek|yüzsuyu
+|yüzü düşmek|yüzü kireç kesilmek
+|yüz akı|yüzüne gözüne bulaştırmak
+|yüz göz
+}}
+
+====Postposition====
+{{head|tr|postposition}}
+
+# {{lb|tr|in possessive with ablative}} {{lb|tr|with possessive pronoun}} [[because of]]
+#: {{ux|tr|Bütün bunlar '''senin yüzünden''' oldu.|All of this happened '''because of you'''.}}
+#: {{ux|tr|'''Benim yüzümden''' mi? Asıl '''sizin yüzünüzden''' oldu be!|'''Because of me'''? It was actually '''because of you'''!}}
+
+=====Derived terms=====
+{{col|tr|yüzünden}}
+
+===Etymology 3===
+{{nl}}
+
+====Verb====
+{{head|tr|verb form}}
+
+# {{tr-verb form of|yüzmek}} {{gloss|to swim}}
+
+===Etymology 4===
+{{nl}}
+
+====Verb====
+{{head|tr|verb form}}
+
+# {{tr-verb form of|yüzmek}} {{gloss|to flay}}
+
+===Further reading===
+* {{R:tr:TDK}}
+* {{R:lugatim}}
+* {{R:tr:Nişanyan}}
+
+{{C|tr|Face}}

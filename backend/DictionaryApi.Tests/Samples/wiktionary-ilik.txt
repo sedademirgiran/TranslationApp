@@ -1,0 +1,30 @@
+==Turkish==
+
+===Etymology===
+{{inh+|tr|ota|ایلیق|tr=ılık|t=warm, lukewarm}},<ref>{{R:ota:Redhouse|ایلیق|page=306}}</ref> from {{inh|tr|trk-pro|*yïlïg|t=warm, hot}}, from {{cog|trk-pro|*yïlï-|t=to be warm}}.<ref>{{R:tut-pro:SDM|*jɨlɨ-g|url=https://starlingdb.org/cgi-bin/response.cgi?single=1&basename=%2fdata%2falt%2fturcet&text_number=88&root=config}}</ref><ref>{{R:tr:Nişanyan|ılık}}</ref> {{surf|tr|ılımak<alt:ılı->|-k}}. {{doublet|tr|ılı}}.
+
+===Pronunciation===
+* {{IPA|tr|/ɯˈɫɯk/|[ɯˈɫ̟ɯk]}} 
+* {{audio|tr|LL-Q256 (tur)-ToprakM-ılık.wav}}
+* {{audio|tr|Tr-ılık.wav}}
+* {{hyphenation|tr|ı|lık}}
+
+===Adjective===
+{{tr-adj}}
+
+# Between [[hot]] and [[cold]]; [[warm]], [[tepid]], [[mild]].
+
+====Declension====
+{{tr-pred-c-adj|ı|t|stem=ılığ}}
+
+====Derived terms====
+{{col3|tr|ılıklık|ılıkçıl|ılıklaşmak}}
+
+====Related terms====
+{{col3|tr|ılıman|ılıca|yılışmak}}
+
+===References===
+{{reflist}}
+
+===Further reading===
+* {{R:tr:TDK}}

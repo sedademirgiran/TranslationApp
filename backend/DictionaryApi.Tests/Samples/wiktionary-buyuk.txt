@@ -1,0 +1,64 @@
+{{also|buyuk}}
+
+==Crimean Tatar==
+
+===Etymology===
+From {{bor|crh|ota|بیوك|tr=büyük|t=big, grand}}.
+
+===Adjective===
+{{head|crh|adjective}}
+
+# [[big]], [[large]]
+
+====Synonyms====
+* {{l|crh|balaban}}
+
+==Turkish==
+
+===Etymology===
+From {{inh|tr|ota|بیوك|tr=büyük, biyük|t=big, grand}}, from {{inh|tr|trk-oat| بِیُوكْ|tr=beyük}}, from earlier ''*beδük'', from {{inh|tr|trk-pro|*bedük|t=big}}, derived from {{m|trk-pro|*bedü-|t=to grow big}}. See {{m|tr|büyümek|büyü-}}. Cognate with {{cog|xqa|بدك|بَدُكْ|tr=bedük|t=big}}, {{cog|oui|𐽼𐽰𐽸𐽳𐽷|tr=bedük|t=big}}, {{cog|kk|биік|t=high}}, {{cog|gag|büük}}, {{cog|az|böyük}}.
+
+===Pronunciation===
+* {{IPA|tr|[byˈjyc]}}
+* {{audio|tr|LL-Q256 (tur)-ToprakM-büyük.wav}}
+* {{audio|tr|LL-Q256 (tur)-Veravi95-büyük.wav}}
+* {{hyphenation|tr|bü|yük}}
+
+===Adjective===
+{{tr-adj}}
+
+# [[big]], [[grand]], [[large]]
+#: {{syn|tr|koca|kocaman|devasa|dev|iri|balaban}}
+#: {{ant|tr|küçük|minik}}
+#: {{ux|tr|'''Büyük''' elleri kafam kadar büyüktü|His hands were as '''big''' as my head}}
+# [[old]], [[elder]]
+#: {{syn|tr|yaşlı|ihtiyar}}
+#: {{ant|tr|genç}}
+#: {{ux|tr|Amcam annemden daha '''büyük'''|My uncle is '''older''' than my mother}}
+# [[important]], [[significant]] by [[importance]]
+#: {{syn|tr|önemli}}
+#: {{ant|tr|önemsiz|küçük}}
+#: {{ux|tr|Bu çok '''büyük''' bir olay|This is a very '''important''' event}}
+# [[strong]], [[powerful]]
+#: {{syn|tr|güçlü|kudretli}}
+#: {{ant|tr|zayıf|güçsüz}}
+#: {{ux|tr|Bu ülkeyi ancak '''büyük ''' insanlar kurtarabilir|Only '''strong''' people can save this country}}
+
+===Noun===
+{{tr-noun|büyüğü|ler}}
+
+# a [[bigger]] one
+# {{lb|tr|figurative}} people higher by [[rank]] or [[degree]]
+#: {{syn|tr|üst}}
+#: {{ux|tr|Kardeşim senle uğraşamam '''büyüğüne''' bağla beni|Dude I can't waste my time with you call '''someone higher of rank''' for me}}
+# {{lb|tr|euphemistic}} [[excrement]], [[poop]]
+
+====Declension====
+{{tr-infl-noun-c|ü|stem=büyüğ|poss=1|pred=1}}
+
+===Derived terms===
+{{col3|tr|büyüklü|büyüklük|büyümek|büyüklü küçüklü|büyük söz söylemek|büyük abdest|büyükanne|büyükbaba|Büyükayı|büyükelçi|büyük oynamak|büyüksü|büyüseme|büyüsemek|büyüklenmek|büyüklerin ellerinden, küçüklerin gözlerinden öpmek|Büyükdere|Büyükkışla|Büyükmandıra|Büyükyayla}}
+
+===Further reading===
+* {{R:tr:Nişanyan}}
+* {{R:tr:TDK}}

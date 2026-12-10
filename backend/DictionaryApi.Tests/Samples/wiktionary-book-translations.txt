@@ -1,0 +1,679 @@
+{{translation subpage}}
+==English==
+
+===Noun===
+
+====Translations====
+{{trans-top|collection of sheets of paper bound together containing printed or written material}}{{multitrans|data=
+* Abaza: {{tt|abq|книга}}, {{tt|abq|апхьага}}, {{tt|abq|кьтап}}
+* Abkhaz: {{tt|ab|ашәҟәы}}
+* Afar: {{t|aa|kitab}}
+* Afrikaans: {{tt+|af|boek}}
+* Aghwan: {{t|xag|𐕁𐔼𐕗}}
+* Ainu: {{tt|ain|カㇺビソㇱ|tr=kambisosh}}
+* Alabama: {{tt|akz|holisso}}
+* Albanian: {{tt+|sq|libër|m}}
+* Altai:
+*: Northern Altai: {{t|atv|биджик}}, {{t|atv|пичик}}
+*: Southern Altai: {{tt|alt|бичик}}, {{tt|alt|книга}}
+* Ambonese Malay: {{tt|abs|buku}}
+* Amharic: {{tt|am|መጽሃፍ}}
+* Apache:
+*: Western Apache: {{tt|apw|nałtsoos}}
+* Arabic: {{tt+|ar|كِتَاب|m}}, {{t+|ar|سِفْر|m}}
+*: Algerian Arabic: {{tt|arq|كتاب|m|tr=ktāb}}
+*: Chadian Arabic: {{t|shu|كتاب|m|tr=kitāb}}
+*: Cypriot Arabic: {{t|acy|varka|f}}
+*: Egyptian Arabic: {{t|arz|كتاب|m|tr=ketāb}}
+*: Gulf Arabic: {{t|afb|كتاب|tr=kitāb}}
+*: Iraqi Arabic: {{t|acm|كتاب|tr=kitāb|m}}, {{t|acm|چتاب|tr=čitāb|m|q=rural}}
+*: Juba Arabic: {{t|pga|kitaab}}
+*: Moroccan Arabic: {{tt|ary|كتاب|m|tr=ktāb}}
+*: North Levantine Arabic: {{t|apc|كتاب|tr=ktāb, ktēb}}
+*: South Levantine Arabic: {{t|ajp|كتاب|m|tr=ktāb}}
+*: Sudanese Arabic: {{t|apd|كتاب|m|tr=kitāb}}
+*: Tunisian Arabic: {{tt|aeb|كتاب|m|tr=ktēb}}
+* Aragonese: {{tt|an|libro|m}}
+* Aramaic:
+*: Assyrian Neo-Aramaic: {{t|aii|ܟܬܵܒ݂ܵܐ|tr=kṯāḇā}}
+*: Classical Syriac: {{tt|syc|ܟܬܒܐ|m|tr=kəṯāḇā}}
+* Armenian: {{tt+|hy|գիրք}}
+* Aromanian: {{tt|rup|vivlie}}, {{tt|rup|carte}}
+* Assamese: {{tt|as|কিতাপ}}, {{t|as|পুথি}}
+* Asturian: {{tt+|ast|llibru|m}}
+* Atayal: {{tt|tay|biru'}}
+* Atong (India): {{t|aot|kitap}}
+* Avar: {{t|av|тӏехь}}, {{t|av|таптар}}, {{tt|av|тӏахьал}}
+* Aymara: {{tt|ay|panka}}
+* Azerbaijani: {{tt+|az|kitab}}
+* Baba Malay: {{t|mbf|buku}}
+* Bambara: {{tt|bm|gafɛ}}
+* Bashkir: {{tt|ba|китап}}
+* Basque: {{tt+|eu|liburu}}
+* Belarusian: {{tt+|be|кні́га|f}}, {{tt|be|кні́жка|f}}
+* Bengali: {{tt+|bn|বই}}, {{tt+|bn|কিতাব}}, {{tt+|bn|পুঁথি}}
+* Bidayuh:
+*: Biatah Bidayuh: {{tt|bth|buk}}
+* Bislama: {{t|bi|buk}}
+* Breton: {{tt+|br|levr|m}}
+* Bukhari: {{t|bhh|kitob}}
+* Bulgarian: {{tt+|bg|кни́га|f}}
+* Burmese: {{tt+|my|စာအုပ်}}
+* Buryat: {{tt|bua|ном}}
+* Carpathian Rusyn: {{tt|rue|кни́га|f}}, {{t|rue|кни́жка|f}}
+* Catalan: {{tt+|ca|llibre|m}}
+* Chagatai: {{tt|chg|كتاب|tr=kitab}}
+* Chamorro: {{tt|ch|lepblo}}
+* Chechen: {{t|ce|кинчка}}, {{tt|ce|жайна}}, {{t|ce|книга}}, {{t|ce|книшка}}, {{t|ce|жарг}}
+* Cherokee: {{t|chr|ᏗᎪᏪᎵ}}, {{tt+|chr|ᎪᏪᎵ}}
+* Cheyenne: {{tt|chy|mȯxe'ėstoo'e}}
+* Chichewa: {{tt|ny|buku}}
+* Chinese:
+*: Cantonese: {{tt|yue|書}}
+*: Dungan: {{tt|dng|фу}}
+*: Eastern Min: {{tt|cdo|書}}
+*: Gan: {{t|gan|書}}
+*: Hakka: {{tt|hak|書|tr=sû}}
+*: Hokkien: {{tt+|nan-hbl|冊|tr=chheh}}, {{tt+|nan-hbl|書|tr=chu}}
+*: Jin: {{t|cjy|書}}
+*: Mandarin: {{tt+|cmn|書}}
+*: Northern Min: {{t|mnp|書}}
+*: Wu: {{tt|wuu|書}}
+*: Xiang: {{t|hsn|書}}
+* Chinook Jargon: {{t|chn|buk}}
+* Chuvash: {{tt|cv|кӗнеке}}
+* Circassian:
+*: East Circassian: {{tt+|kbd|тхылъ}}
+*: West Circassian: {{tt|ady|тхылъ}}
+* Coptic: {{tt|cop|ϫⲱⲙ|m}}
+* Cornish: {{tt|kw|lyver|m}}
+* Corsican: {{tt+|co|libru|m}}
+* Crimean Tatar: {{tt|crh|kitap}}
+* Czech: {{tt+|cs|kniha|f}}
+* Dalmatian: {{tt|dlm|lebro|m}}
+* Danish: {{tt+|da|bog|c}}
+* Dhivehi: {{tt|dv|ފޮތް}}
+* Dongxiang: {{t|sce|shu}}
+* Dusun:
+*: Central Dusun: {{tt|dtp|buuk}}
+* Dutch: {{tt+|nl|boek|n}}
+* Egyptian: {{t-egy|mḏꜣt|f|h=Y1:t*Z1-V12:Z1}}, {{t-egy|šfdw|m|h=S:f-d-w-V12}}
+* Elfdalian: {{tt|ovd|buok|f}}
+* Erzya: {{tt|myv|конёвкс}}, {{tt|myv|кинига}}
+* Esperanto: {{tt+|eo|libro}}
+* Estonian: {{tt+|et|raamat}}
+* Evenki: {{tt|evn|книга}}
+* Ewe: {{tt|ee|agbalẽ}}
+* Extremaduran: {{tt|ext|llibru|m}}
+* Fala: {{t|fax|libru|m}}
+* Faroese: {{tt+|fo|bók|f}}
+* Fijian: {{tt+|fj|vola}}, {{tt|fj|ivola}}
+* Finnish: {{tt+|fi|kirja}}
+* French: {{tt+|fr|livre|m}}, {{tt+|fr|bouquin|m}}
+* Frisian:
+*: North Frisian: {{qualifier|Mooring}} {{tt|frr|bök|n}}, {{qualifier|Föhr-Amrum}} {{tt|frr|buk|n}}
+*: Saterland Frisian: {{tt|stq|Bouk|n}}
+*: West Frisian: {{tt+|fy|boek|n}}
+* Friulian: {{tt|fur|libri|m}}
+* Fula:
+*: Adlam: {{t|ff|𞤣𞤫𞤬𞤼𞤫𞤪𞤫}}
+*: Latin: {{t|ff|deftere}}
+* Gagauz: {{tt|gag|kitap}}
+* Galician: {{tt+|gl|libro|m}}
+* Ge'ez: {{t|gez|መጽሐፍ}}
+* Georgian: {{tt+|ka|წიგნი}}
+* German: {{tt+|de|Buch|n}}
+*: Alemannic German: {{tt|gsw|Buech|n}}
+*: Central Franconian: {{tt|gmw-cfr|Boch|n}}
+* Gilaki: {{tt|glk|کیتاب|tr=kitāb}}
+* Gilbertese: {{tt|gil|boki}}
+* Gothic: {{tt|got|𐌱𐍉𐌺𐍉𐍃|f-p}}
+* Greek: {{tt+|el|βιβλίο|n}}, {{tt+|el|τόμος|m}}
+*: Ancient Greek: {{tt|grc|βιβλίον|n}}
+* Greenlandic: {{tt|kl|atuagaq}}
+* Guarani:
+*: Paraguayan Guarani: {{tt+check|gug|kuatiañe'ẽ}}, {{tt-check|gug|[[aranduka]]}}
+* Guianese Creole: {{t|gcr|liv}}
+* Gujarati: {{tt+|gu|પુસ્તક|f}}, {{tt|gu|ચોપડી}}
+* Haitian Creole: {{tt|ht|liv}}
+* Hausa: {{tt+|ha|littafi}}
+* Hawaiian: {{tt|haw|puke}}, {{tt|haw|liwele}} {{qualifier|very rare}}
+* Hebrew: {{tt+|he|סֵפֶר|m|tr=séfer}}
+* Hiligaynon: {{tt|hil|tulún-an}}
+* Hindi: {{tt+|hi|पुस्तक|f}}, {{tt+|hi|किताब|f}}, {{tt+|hi|ग्रंथ|m}}, {{tt+|hi|बही|f}}, {{tt+|hi|पोथी|f}}, {{tt+|hi|पोथा|m}}, {{tt+|hi|पुस्तिका|f}}, {{t+|hi|पत्रिका|f}}
+* Hmong:
+*: A-Hmao: {{t|hmd|𖽐𖼊𖽠𖾑}}
+*: Green Hmong: {{t|hnj|phoo}}, {{t|hnj|phoo ntawv}}
+*: White Hmong: {{tt|mww|ntawv}}
+* Hungarian: {{tt+|hu|könyv}}
+* Hunsrik: {{tt|hrx|Buch|n}}
+* Iban: {{tt|iba|surat}}, {{tt|iba|bup}}
+* Icelandic: {{tt+|is|bók|f}}
+* Ido: {{tt+|io|libro}}
+* Igbo: {{tt+|ig|akwụkwọ}}
+* Ikizu: {{tt|ikz|ɨkɨtabhʉ|7}}
+* Indonesian: {{tt+|id|buku}}, {{tt+|id|kitab}}
+* Ingrian: {{tt|izh|kirja}}
+* Ingush: {{t|inh|китаб}}
+* Interlingua: {{tt+|ia|libro}}
+* Inuktitut: {{tt+|iu|ᕿᒥᕐᕈᐊᑦ}}
+*: Inuttitut: {{tt|iu|unikkausik}}
+* Irish: {{tt+|ga|leabhar|m}}
+*: Old Irish: {{tt|sga|lebor|m}}
+* Isan: {{tt|tts|ปึ้ง|tr=pụ̂ng}}
+* Isoko: {{tt|iso|ụbị}}
+* Istriot: {{tt|ist|leîbro|m}}
+* Italian: {{tt+|it|libro|m}}
+* Japanese: {{tt+|ja|本|tr=ほん, hon}}, {{tt+|ja|書籍|tr=しょせき, shoseki}}, {{t+|ja|ブック|tr=bukku}}
+* Javanese: {{t+|jv|buku}}, {{t+|jv|layang}},  {{t|jv|serat}}
+*: Old Javanese: {{t|kaw|tulis}}
+* Jeju: {{t|jje|첵}}
+* Jingpho: {{tt|kac|laika buk}}
+* Kabwa: {{tt|cwa|ekitabho|7}}
+* Kabyle: {{tt|kab|taktabt|f}}, {{tt|kab|adlis|m}}
+* Kadazan:
+*: Coastal Kadazan: {{t|kzj|buuk}}
+* Kaitag: {{t|xdq|ттавтта́р}}
+* Kalmyk: {{tt|xal|дегтр}}
+* Kannada: {{tt+|kn|ಪುಸ್ತಕ}}
+* Karachay-Balkar: {{tt|krc|китап}}
+* Karakalpak: {{tt|kaa|kitap}}
+* Karelian: {{tt|krl|kirju}}
+* Kashubian: {{tt|csb|knéga|f}}, {{tt|csb|knyga|f}}, {{tt|csb|knëga|f}}, {{tt|csb|ksążka|f}}
+* Kazakh: {{tt+|kk|кітап}}
+*: Arabic: {{tt|kk|كىتاپ}}
+* Khakas: {{tt|kjh|кинде}}
+* Khanty:
+*: Northern Khanty: {{t-check|kca-nor|книга}} {{qualifier|Kazym dialect}}, {{t|kca-nor|киншка}} {{qualifier|Kazym dialect}}, {{t|kca-nor|[[ԓўӈəтты]] [[нєпэк]]}} {{qualifier|Kazym dialect}}
+* Khmer: {{tt+|km|សៀវភៅ}}
+* Kikuyu: {{tt|ki|rifuku}}
+* Kis: {{tt|kis|egetabu}}
+* Komi:
+*: Komi-Zyrian: {{tt|kpv|небӧг}}, {{tt|kpv|книга}}
+* Kongo: {{t|kg|búku}}
+* Konkani: {{tt|kok|पुस्तक}}
+* Korean: {{tt+|ko|책(冊)}}, {{tt+|ko|도서(圖書)}}
+* Kumyk: {{tt|kum|китап}}
+* Kurdish:
+*: Central Kurdish: {{tt+|ckb|کتێب|tr=kitêb}}, {{tt|ckb|پەرتووک}}, {{tt|ckb|کتاو|tr=kitaw}}
+*: Northern Kurdish: {{tt+|kmr|pirtûk|f}}, {{tt+|kmr|kitêb|f}}
+* Kven: {{tt|fkv|kirja}}
+* Kwanyama: {{tt|kj|embo}}
+* Kyrgyz: {{tt+|ky|китеп}}
+* Ladino:
+*: Hebrew: {{tt|lad|ליב׳רו|m}}
+*: Latin: {{tt|lad|livro|m}}
+* Lak: {{tt|lbe|лу}}
+* Lakota: {{tt|lkt|wówapi}}
+* Lao: {{tt+|lo|ປຶ້ມ}}, {{tt+|lo|ປຶ້ມຂຽນ}}, {{tt|lo|ໜັງສື}}, {{tt|lo|ສັດຖະ}}, {{tt|lo|ພັບ}}
+* Latin: {{tt+|la|liber|m}}, {{tt|la|caudex|m}}
+* Latvian: {{tt+|lv|grāmata|f}}
+* Laz: {{tt|lzz|სუპარა}}
+* Lenakel: {{t|tnl|nauoua}}
+* Lezgi: {{tt|lez|улуб}}, {{tt|lez|ктаб}}, {{t|lez|дафтар}}
+* Lhao Vo: {{tt|mhx|mug sug' paug'}}, {{tt|mhx|tung" paug'}}, {{tt|mhx|paug'}}
+* Ligurian: {{tt|lij|lìbbro|m}}, {{t|lij|libbro}}
+* Limburgish: {{tt+|li|book|f}}
+* Lingala: {{tt|ln|búku|c9a|c10a}}
+* Lithuanian: {{tt+|lt|knyga|f}}
+* Livonian: {{t|liv|rōntõz}}
+* Lombard: {{t+|lmo|liber}}
+* Louisiana Creole: {{t|lou|liv}}
+* Low German:
+*: Dutch Low Saxon: {{tt+|nds-nl|book|n}}
+*: German Low German: {{tt+|nds-de|Book|n}}
+* Lü: {{t|khb|ᦗᦸᧇ}}
+* Luganda: {{tt|lg|ekitabo}}, {{t|lg|ekitabo}}
+* Luhya: {{tt|luy|sitabu}}
+* Lutuv: {{t|clt|caa-uv}}
+* Luxembourgish: {{tt+|lb|Buch|n}}
+* Macanese: {{t|mzs|livro}}
+* Macedonian: {{tt+|mk|книга|f}}
+* Malagasy: {{tt+|mg|boky}}
+* Malay: {{tt+|ms|buku}}, {{tt+|ms|kitab}}, {{tt+|ms|pustaka}}
+* Malayalam: {{tt+|ml|പുസ്തകം}}, {{t|ml|ബുക്ക്}}
+* Malecite-Passamaquoddy: {{tt|pqm|wikhikon}}
+* Maltese: {{tt+|mt|ktieb|m}}
+* Manchu: {{tt|mnc|ᠪᡳᡨᡥᡝ}}, {{t|mnc|ᠴᠠᡤᠠᠨ}}, {{t|mnc|ᠨᠣᠮᡠᠨ}}
+* Manipuri: {{t-needed|mni}}
+* Mansi:
+*: Northern Mansi: {{t-check|mns-nor|кнӣга}} {{attention|mns-nor|check that this is Northern Mansi and not some other variety}}
+* Manx: {{tt|gv|lioar|m}}
+* Māori: {{tt+|mi|pukapuka}}
+* Marathi: {{tt+|mr|पुस्तक|f}}
+* Mari:
+*: Eastern Mari: {{tt|mhr|книга}}
+*: Western Mari: {{tt|mrj|книгӓ}}
+* Maricopa: {{tt|mrc|onyor}}
+* Marshallese: {{t|mh|bok}}
+* Marwari: {{tt|mwr|पोथी|f}}
+* Mauritian Creole: {{t|mfe|liv}}
+* Middle English: {{t|enm|bok}}
+* Mingrelian: {{tt|xmf|სუფარა|m}}, {{tt|xmf|წინგი}}
+* Mirandese: {{tt|mwl|lhibro|m}}
+* Miyako: {{tt|mvi|書物|tr=すぃむくㇲ, simuks}}
+* Mizo: {{t|lus|lehkhabu}}
+* Moksha: {{tt|mdf|книга}}
+* Mon: {{tt|mnw|လိက် အုပ်|tr=lòik up}}
+* Mongolian: {{tt|mn|ᠨᠣᠮ}}, {{tt|mn|ᠪᠢᠴᠢᠭ᠋}}
+*: Cyrillic: {{tt+|mn|ном}}, {{tt+|mn|бичиг}}
+* Motu: {{tt|meu|buka}}
+* Mwani: {{tt|wmw|kitabu}}, {{tt|wmw|buku}}, {{tt|wmw|livro}}
+* Nahuatl: {{tt+|nah|amoxtli}}
+*: Classical Nahuatl: {{tt|nci|āmoxtli}}
+* Nanai: {{t|gld|даӈса}}
+* Navajo: {{tt|nv|naaltsoos}}
+* Neapolitan: {{tt|nap|libbro|m}}
+* Nenets:
+*: Tundra Nenets: {{tt|yrk-tun|книга}}, {{tt|yrk-tun|толаӈгобць’}}
+* Nepali: {{tt|ne|पुस्तक}}, {{tt+|ne|किताप}}
+* Newar: {{tt|new|सफू}}
+* Nivkh: {{t|niv|питғы}}
+* Nogai: {{tt|nog|китап}}
+* Norwegian:
+*: Bokmål: {{tt+|nb|bok|m|f}}
+*: Nynorsk: {{tt+|nn|bok|f}}
+* Nǀuu: {{t|ngh|ǂxanisi}}, {{t|ngh|buksi}}, {{t|ngh|boeksi}}
+* Nyole (Uganda): {{tt|nuj|ehitabo|7}}
+* Occitan: {{tt+|oc|libre|m}}
+*: Old Occitan: {{tt|pro|libre}}
+* Odia: {{tt+|or|ବହି}}
+* Ojibwa:
+*: Western Ojibwa: {{tt|ojw|masinahikan}}
+* Ojibwe: {{t|oj|mazina'igan}}
+* Okinawan: {{tt|ryu|書物|tr=すむち, sumuchi, しむち, shimuchi}}
+* Old Church Slavonic:
+*: Cyrillic: {{tt|cu|боукꙑ|f}}, {{tt|cu|кънигꙑ|f-p}}
+* Old East Slavic: {{tt|orv|кънига|f}}
+* Old English: {{tt|ang|bōc|f}}
+* Old Prussian: {{tt|prg|lāiskas|m}}
+* Old Saxon: {{t|osx|bōk|f|n}}
+* Old Turkic: {{tt|otk|𐰋𐰃𐱅𐰏}}
+* Old Uyghur: {{t|oui|𐽺𐽳𐽹|tr=nom}}, {{t|oui|𐽶𐾀𐽶𐽲|tr=bitig}}, {{t|oui|𐽼𐽳𐽺|tr=bun}}, {{t|oui|𐽽𐽰𐽷𐽻𐽶|tr=čaksé}}, {{t|oui|𐽽𐽶𐽴𐽶𐽲|tr=čïzïg}}, {{t|oui|𐽷𐽶𐽸𐽰𐽼|tr=kidap}}, {{t|oui|𐽿𐽰𐽻𐾀𐽾|tr=šastr}}
+* O'odham: {{tt|ood|'o'ohana}}
+* Orok: {{tt|oaa|бичихэ}}
+* Ossetian: {{tt|os|чиныг}}
+* Pali: {{tt|pi|potthaka}}
+*: Devanagari: {{tt|pi|पोत्थक}}
+*: Thai: {{tt|pi|โปตถะกะ}}
+* Pannonian Rusyn: {{t|rsk|кнїжка|f}}
+* Papiamentu: {{tt|pap|buki}}
+* Pashto: {{tt+|ps|کتاب|m|tr=ketāb}}
+* Pawnee: {{tt|paw|raáwihaakaraaʾit}} {{qualifier|Skiri}}, {{tt|paw|raáwihaakaraaʾiitusuʾ}} {{qualifier|Skiri}}
+* Pennsylvania German: {{tt|pdc|Buch|n}}
+* Persian:
+*: Classical Persian: {{tt|prs|نَامَه}}, {{tt|fa-cls|کِتَاب}}
+*: Dari: {{tt|prs|کِتَاب}}, {{tt|prs|نَامَه}} {{q|in compounds only}}
+*: Iranian Persian: {{tt|fa-ira|کِتاب}}, {{tt|fa-ira|نامِه}} {{q|in compounds only}}
+* Piedmontese: {{tt|pms|lìber}}
+* Plautdietsch: {{tt|pdt|Buak|n}}
+* Polabian: {{t|pox|bükvoi|p}}
+* Polish: {{tt+|pl|książka|f}}, {{tt+|pl|księga|f}}
+*: Old Polish: {{tt|zlw-opl|książka|f}}
+* Portuguese: {{tt+|pt|livro|m}}
+* Pukapukan: {{tt|pkp|lau}}, {{tt|pkp|puka}}
+* Punjabi:
+*: Gurmukhi: {{tt|pa|ਪੋਥੀ|f}}, {{tt|pa|ਪੋਥਾ|m}} {{q|a big book}}, {{tt|pa|ਕਿਤਾਬ|f}}, {{tt|pa|ਪੁਸਤਕ|m}}
+*: Shahmukhi: {{tt|pa|پوتھی|f}}, {{tt|pa|پوتھا|m}} {{q|a big book}}, {{tt|pa|کِتاب|f}}, {{tt|pa|پُسْتَک|m}}
+*: Western Punjabi: {{tt|pnb|پُسْتَک|m}}, {{tt|pnb|کِتاب|f}}
+* Quechua: {{tt+|qu|liwru}}, {{tt+|qu|p'anqa}}
+* Rabha: {{t|rah|কাওছা|tr=káosa}}
+* Rapa Nui: {{t|rap|puka}}
+* Romagnol: {{t|rgn|lìvar|m}}
+* Romani: {{tt|rom|ginadyi|f}}
+* Romanian: {{tt+|ro|carte|f}}
+* Romansh: {{tt|rm|cudesch}}
+* Russian: {{tt+|ru|кни́га|f}}, {{tt+|ru|кни́жка|f}}
+* Rwanda-Rundi: {{tt|rw|igitabo|c7|c8}}
+* Sami:
+*: Inari Sami: {{tt|smn|kirje}}
+*: Kildin Sami: {{tt|sjd|кыррьй}}, {{tt|sjd|кнӣга}}
+*: Lule Sami: {{tt|smj|girjje}}
+*: Northern Sami: {{tt|se|girji}}
+*: Skolt Sami: {{tt|sms|ǩeʹrjj}}
+*: Southern Sami: {{tt|sma|gærja}}
+* Samogitian: {{tt|sgs|kninga|f}}
+* Sanskrit: {{tt+|sa|पुस्तक|n}}, {{tt+|sa|ग्रन्थ|n}}
+* Savosavo: {{t|svs|buka}}
+* Scots: {{tt|sco|beuk}}
+* Scottish Gaelic: {{tt+|gd|leabhar|m}}
+* Serbo-Croatian:
+*: Cyrillic: {{tt|sh|књи̏га|f}}
+*: Latin: {{tt+|sh|knjȉga|f}}
+* Seychellois Creole: {{t|crs|liv}}
+* Shan: {{tt+|shn|ပပ်ႉ}}, {{tt|shn|ၸႃႇဢုၵ်ႉ}}
+* Shona: {{tt|sn|bhuku}}
+* Shor: {{tt|cjs|ном|tr=nom}}, {{tt|cjs|книга}}
+* Sicilian: {{tt+|scn|libbru|m}}
+* Sikaiana: {{tt|sky|laumea}}
+* Silesian: {{tt|szl|ksiynga|f}}
+* Sindhi: {{tt+|sd|ڪِتابُ}}
+* Sinhalese: {{tt+|si|පොත}}
+* Slovak: {{tt+|sk|kniha|f}}
+* Slovene: {{tt+|sl|knjíga|f}}
+* Somali: {{tt+|so|buug|m}}, {{tt|so|kitaab|m}}
+* Sorbian:
+*: Lower Sorbian: {{tt|dsb|knigły|f-p}}
+*: Upper Sorbian: {{tt|hsb|kniha|f}}
+* Sotho: {{tt+|st|buka}}
+* Spanish: {{tt+|es|libro|m}}, {{t+|es|libraco|m}} {{qualifier|disparaging}}, {{t+|es|libracho|m}} {{qualifier|disparaging}}, {{t+|es|librejo|m}} {{qualifier|disparaging}}
+* Sranan Tongo: {{t|srn|buku}}
+* Sudovian: {{tt|xsv|laiskas|m}}
+* Sundanese: {{tt|su|ᮘᮥᮊᮥ}}
+* Svan: {{tt|sva|ლა̈ირ}}
+* Swahili: {{tt+|sw|kitabu}}, {{tt+|sw|vitabu|p}}
+* Swazi: {{tt|ss|íncwadzí|c9|c10}}
+* Swedish: {{tt+|sv|bok|c}}
+* Sylheti: {{tt|syl|ꠛꠂ}}
+* Tabasaran: {{t|tab|китаб}}
+* Tagalog: {{tt+|tl|libro}}, {{tt+|tl|aklat}}
+* Tai Dam: {{t|blt|ꪝꪚꪾ}}
+* Tajik: {{tt+|tg|китоб}}
+* Talysh: {{t|tly|kitob}}
+* Tamil: {{tt+|ta|நூல்}}, {{tt+|ta|புத்தகம்}}
+* Tarantino: {{t|roa-tar|libbre|m}}
+* Tashelhit: {{tt|shi|ⴰⵔⵔⴰ|m}}
+* Tat: {{t|ttt|kitab}}
+* Tatar: {{tt+|tt|китап}}
+* Telugu: {{tt+|te|పుస్తకం}}, {{tt|te|పొత్తం}}
+* Tetum: {{t|tet|livru}}
+* Thai: {{tt+|th|หนังสือ}}, {{tt+|th|สมุด}}
+*: Northern Thai: {{t|nod|ᨻᩢ᩠ᨷ}}
+*: Phu Thai: {{t-needed|pht}}
+*: Southern Thai: {{t-needed|sou}}
+* Tibetan: {{tt|bo|དེབ}} {{q|plain}}, {{tt|bo|ཕྱག་དེབ}} {{q|honorific}}
+* Tigre: {{tt|tig|ክታብ}}
+* Tigrinya: {{tt|ti|መጽሓፍ}}, {{tt|ti|መጽሐፍ}}
+* Tlingit: {{tt|tli|x’úx’}}
+* Tocharian B: {{tt|txb|postak}}
+* Tok Pisin: {{tt|tpi|buk}}
+* Tongan: {{t|to|tohi}}
+* Tswana: {{tt+|tn|buka}}
+* Tumbuka: {{t|tum|buku}}
+* Turkish: {{tt+|tr|kitap}}, {{tt+|tr|betik}}
+*: Ottoman Turkish: {{tt|ota|كتاب|tr=kitâb}}, {{t|ota|سفر|tr=sifr}}
+* Turkmen: {{tt|tk|kitap}}
+* Tuvaluan: {{tt|tvl|tusi}}
+* Tuvan: {{tt|tyv|ном}}
+* Udi: {{t|udi|ҝирк}}
+* Udmurt: {{tt|udm|книга}}
+* Ukrainian: {{tt|uk|кни́жка|f}}, {{tt+|uk|кни́га|f}} {{qualifier|elevated style}}
+* Ulithian: {{t|uli|buuk}}
+* Unami: {{tt|unm|lekhikàn}}
+* Urdu: {{tt+|ur|کِتاب|f}}, {{tt|ur|پُسْتَک|f}}, {{tt|ur|بُک|f}}
+* Urhobo: {{tt|urh|e̖be}}
+* Uyghur: {{tt+|ug|كىتاب}}
+* Uzbek: {{tt+|uz|kitob}}
+* Venetan: {{tt|vec|łìbro|m}}
+* Veps: {{tt|vep|kirj}}
+* Vietnamese: {{tt+|vi|sách}}, {{qualifier|notebook}} {{tt+|vi|sổ}}, {{qualifier|textbook}} {{tt+|vi|sách giáo khoa}}
+* Vilamovian: {{tt|wym|bihła|n}}, {{t|wym|büch}}
+* Volapük: {{tt+|vo|buk}}
+* Votic: {{tt|vot|čirjõ}}
+* Walloon: {{tt+|wa|live|m}}
+* Waray-Waray: {{tt|war|basahon}}, {{tt|war|barasahon}}
+* Warlpiri: {{t|wbp|pipa}}, {{t|wbp|puku}}
+* Welsh: {{tt+|cy|llyfr|m}}
+* Wiradjuri: {{tt|wrh|garrandarang}}
+* Wolof: {{tt|wo|[[tééré]] bi}}, {{tt+|wo|téere}}
+* Wutunhua: {{t|wuh|huaiqa}}
+* Xhosa: {{tt|xh|incwadi|c9|c10}}
+* Yaghnobi: {{tt|yai|китоб}}
+* Yakut: {{tt|sah|кинигэ}}
+* Yami: {{tt|tao|vakong}}
+* Yiddish: {{tt|yi|בוך|n}}, {{tt|yi|ספֿר|m|tr=seyfer}} {{qualifier|usually religious or spiritual}}, {{tt|yi|חיבור|m|tr=khiber}}
+* Yoruba: {{tt|yo|ìwé}}
+* Yucatec Maya: {{tt|yua|juʼun}}
+* Zazaki: {{tt+|zza|kıtab|m}}, {{t|zza|nustık|c}}
+* Zhuang: {{tt|za|saw}}
+* Zulu: {{tt+|zu|ibhuku|c5|c6}}, {{tt+|zu|incwadi|c9|c10}}
+{{trans-bottom}}
+
+{{trans-top|record of betting}}
+* Arabic: {{tt+|ar|سِجِل}}
+* Bengali: {{tt+|bn|বুক}}
+* Chinese:
+*: Mandarin: {{tt+|cmn|記錄|tr=jìlù}}
+* Finnish: {{tt+|fi|kirja}}
+* German: {{tt|de|Wettliste|f}}, {{tt+|de|Buch|n}}
+* Greek: {{tt+|el|στοίχημα|n}}
+* Hindi: {{t+|hi|लेखा|m}}
+* Japanese: {{tt+|ja|記録|tr=きろく, kiroku}}
+{{trans-bottom}}
+
+{{trans-top|convenient collection of small paper items, such as stamps}}
+* Afrikaans: {{t+|af|boek}}
+* Catalan: {{tt+|ca|àlbum|m}}
+* Czech: {{tt+|cs|album|n}}
+* Danish: {{tt+|da|album|n}}
+* Dutch: {{tt+|nl|boek|n}}, {{tt+|nl|album|n}}
+* Ewe: {{tt|ee|agbalẽ}}
+* Finnish: {{tt+|fi|albumi}}
+* Georgian: {{tt|ka|ალბომი}}
+* German: {{tt+|de|Album|n}}
+* Greek: {{tt+|el|άλμπουμ|n}}
+* Hungarian: {{tt+|hu|gyűjtemény}}, {{tt+|hu|füzet}}, {{tt+|hu|csomag}}, {{tt+|hu|levél}}
+* Italian: {{tt+|it|blocchetto|m}}
+* Japanese: {{tt+|ja|束|tr=たば, taba}}, {{tt+|ja|綴り|tr=つづり, tsuzuri}}
+* Macedonian: {{tt|mk|албум|m}}
+* Persian: {{tt+|fa|آلبوم|tr=âlbum}}
+* Portuguese: {{tt+|pt|álbum|m}}
+* Russian: {{tt+|ru|альбо́м|m}}
+* Serbo-Croatian:
+*: Cyrillic: {{tt|sh|албум|m}}
+*: Latin: {{tt+|sh|album|m}}
+* Slovak: {{tt|sk|album|m}}
+* Slovene: {{tt|sl|album|m}}
+* Spanish: {{tt+|es|álbum|m}}
+* Swedish: {{tt+|sv|häfte|n}}
+* Turkish: {{tt+|tr|albüm}}
+* Welsh: {{tt|cy|albwm|f}}
+* Zazaki: {{t|zza|album|c}}
+{{trans-bottom}}
+
+{{trans-top|major division of a published work, larger than a chapter}}
+* Afrikaans: {{t+|af|boek}}
+* Arabic: {{t+|ar|سِفْر|m}}
+* Bulgarian: {{tt+|bg|том|m}}
+* Catalan: {{tt+|ca|llibre|m}}
+* Czech: {{tt+|cs|kniha|f}}
+* Danish: {{tt|da|bind|n}}
+* Dutch: {{tt+|nl|boek|n}}
+* Ewe: {{tt|ee|agbalẽ}}
+* Finnish: {{tt+|fi|kirja}}
+* Greek: {{tt+|el|βιβλίο|n}}, {{tt+|el|τόμος|m}}
+* Hungarian: {{tt+|hu|könyv}}, {{tt+|hu|kötet}}
+* Japanese: {{tt+|ja|巻|tr=かん, kan}}, {{tt+|ja|編|tr=へん, hen}}
+* Macedonian: {{tt+|mk|книга|f}}, {{tt|mk|том|m}}
+* Old English: {{tt|ang|bōc|f}}
+* Portuguese: {{tt+|pt|livro|m}}, {{tt+|pt|parte|f}}
+* Russian: {{tt+|ru|том|m}}, {{tt+|ru|кни́га|f}}, {{tt+|ru|часть|f}}
+* Slovak: {{tt+|sk|diel|m}}, {{tt+|sk|kniha|f}}
+* Swedish: {{tt+|sv|bok|c}} {{qualifier|if physically bound into one book}}, {{tt+|sv|volym|c}} {{qualifier|if part of a multi-book format}}
+* Turkish: {{tt+|tr|cilt}}
+* Vietnamese: {{tt+|vi|tập}}, {{tt+|vi|quyển}}
+{{trans-bottom}}
+
+{{trans-top|script of a musical}}
+* Bengali: {{tt+|bn|স্বরলিপি}}
+* Bulgarian: {{tt|bg|либре́то|n}}
+* Czech: {{tt+|cs|libreto|n}}
+* Ewe: {{tt|ee|agbalẽ|n}}
+* Finnish: {{tt+|fi|libretto}}
+* Greek: {{tt|el|σενάριο μιούζικαλ|n}}
+* Hindi: {{tt+|hi|स्वरलिपि|f}}
+* Japanese: {{tt+|ja|台本|tr=だいほん, daihon}}, {{tt+|ja|脚本|tr=きゃくほん, kyakuhon}}
+* Portuguese: {{tt+|pt|livreto|m}}
+* Russian: {{tt+|ru|либре́тто|n}}
+* Spanish: {{tt+|es|libreto|m}}
+{{trans-bottom}}
+
+{{trans-top|usually in plural: records of the accounts of a business}}
+* Afrikaans: {{t+|af|boeke}}
+* Arabic: {{tt+|ar|سِجِلّ}}
+* Bengali: {{tt+|bn|খাতা}}
+* Bulgarian: {{t|bg|счетово́дна кни́га|f}}
+* Catalan: {{tt+|ca|llibres|m-p}}
+* Danish: {{tt|da|bogføring|c}}, {{tt|da|bøgerne|c-p}}
+* Dutch: {{tt+|nl|boeken|n-p}}
+* Ewe: {{tt|ee|agbalẽwo|n-p}}
+* Finnish: {{tt+|fi|kirjanpito}}
+* German: {{tt+|de|Bücher|n-p}}
+*: Alemannic German: {{t|gsw|Büecher|n-p}}
+* Greek: {{tt|el|([[λογιστικά]]) [[βιβλία]]|n-p}}
+* Hindi: {{tt+|hi|खाता|m}}, {{t+|hi|बही|f}}, {{t+|hi|लेखा|m}}
+* Hungarian: {{tt+|hu|könyvelés}}, {{tt|hu|[[üzleti]] [[könyv]]/[[főkönyv]]}}
+* Japanese: {{tt+|ja|帳簿|tr=ちょうぼ, chōbo}}
+* Persian: {{tt|fa|دفاتر حسابداری}}
+* Polish: {{tt+|pl|księgi}}
+* Portuguese: {{tt+|pt|livro|m}}
+* Russian: {{tt+|ru|кни́га}} {{qualifier|конто́рская ''or'' бухга́лтерская}}
+* Sardinian: {{tt|sc|libbaru}}
+* Slovak: {{tt|sk|účtovníctvo|n}}
+* Spanish: {{tt+|es|libros|m-p}}
+* Swedish: {{tt+|sv|bokföring|c}}
+* Tagalog: {{tt+|tl|libro}}
+}}
+{{trans-bottom}}
+
+{{trans-see|ebook|e-book}}
+
+{{checktrans-top}}
+* Breton: {{t+check|br|levr|m}}, {{qualifier|1}} {{t+check|br|levrioù|p}}
+* Guarani:
+*: Paraguayan Guarani: {{t-check|gug|kuatia ñe'ẽ}}
+* Interlingua: {{t+check|ia|libro}}
+* Manchu: {{t-check|mnc|ᠪᡳᡨᡥᡝ}}
+* Volapük: {{t+check|vo|buk}}
+{{trans-bottom}}
+
+===Verb===
+
+====Translations====
+{{trans-top-see|to reserve|reserve|buy}}
+* Afrikaans: {{t|af|bespreek}}
+* Albanian: {{t|sq|ze}}
+* Arabic: {{t+|ar|حَجَزَ}}
+* Bulgarian: {{t+|bg|запазвам}}
+* Catalan: {{t+|ca|reservar}}
+* Chinese:
+*: Mandarin: {{t+|cmn|預訂|tr=yùdìng}}
+* Comorian:
+*: Ngazidja Comorian: {{t|zdj|u[[kaɗimia]]}}
+* Czech: {{t+|cs|rezervovat}}, {{t|cs|zarezervovat}}, {{t|cs|zabukovat}}, {{t+|cs|zamluvit|pf}}
+* Danish: {{t+|da|reservere}}, {{t|da|bestille}}
+* Dutch: {{t+|nl|boeken}}, {{t+|nl|reserveren}}
+* Esperanto: {{t|eo|rezervi}}
+* Finnish: {{t+|fi|varata}}, {{t|fi|[[tehdä]] [[varaus]]}}
+* French: {{t+|fr|réserver}}
+* Galician: {{t+|gl|reservar}}
+* Georgian: {{t|ka|რეგისტრირება}}, {{t|ka|რეგისტრაციაში გატარება}}, {{t|ka|დაბრონვა}}, {{t|ka|ბრონირება}}
+* German: {{t+|de|buchen}}, {{t+|de|reservieren}}
+*: Alemannic German: {{t|gsw|bueche}}
+* Greek: {{t+|el|κρατώ}}, {{t|el|προκρατ}}, {{t+|el|κλείνω}}
+* Hindi: , {{t+|hi|आरक्षण|m}}
+* Hungarian: {{t+|hu|lefoglal}}, {{t+|hu|foglal}}, {{t+|hu|megvált}}, {{t+|hu|vált}}, {{t+|hu|előjegyez}}
+* Indonesian: {{t+|id|pesan}}
+* Interlingua: {{t|ia|reservar}}
+* Irish: {{t|ga|cuir in áirithe}}
+* Italian: {{t+|it|prenotare}}, {{t+|it|riservare}}
+* Japanese: {{t|ja|[[予約]]する|tr=よやくする, yoyaku-surú}}
+* Korean: {{t+|ko|예약(豫約)하다}}
+* Macedonian: {{t|mk|резерви́ра}}, {{t|mk|закажува}}
+* Malay: {{t|ms|tempah}}
+* Māori: {{t|mi|tāpui}}
+* Marshallese: {{t|mh|bok}}
+* Norman: {{t|nrf|boutchi}}
+* Norwegian: {{t+|no|bestille}}, {{t|no|reservere}}
+* Pali: {{t|pi|pariggaṇhāti}}
+* Persian: {{t|fa|رزرو کردن|tr=rezerv kardan}}
+* Polish: {{t+|pl|rezerwować|impf}}, {{t+|pl|zarezerwować|pf}}, {{t+|pl|bukować|impf}}, {{t+|pl|zabukować|pf}}
+* Portuguese: {{t+|pt|reservar}}
+* Romanian: {{t+|ro|rezerva}}
+* Russian: {{t+|ru|брони́ровать|impf}}, {{t+|ru|заброни́ровать|pf}} {{qualifier|esp. hotel rooms}}, {{t+|ru|резерви́ровать|impf}}, {{t+|ru|зарезерви́ровать|pf}}, {{t+|ru|зака́зывать|impf}}, {{t+|ru|заказа́ть|pf}}
+* Serbo-Croatian: {{t+|sh|predbilježiti}}, {{t+|sh|rezervirati}}, {{t+check|sh|bukirati}} {{q|colloquial}}
+* Slovak: {{t|sk|rezervovať}}, {{t|sk|zarezervovať}}
+* Spanish: {{t+|es|sacar}}
+* Swedish: {{t+|sv|boka}}
+* Thai: {{t+|th|จอง}}
+*: Southern Thai: {{t|sou|ฉุบ}}
+* Tibetan: {{t|bo|མངག་ཉོ་བྱེད}}, {{t|bo|ཟུར་འཇོག་བྱེད}} {{q|general; hotel room, etc}}, {{t|bo|འཐོག}} {{q|ticket}}
+* Turkish: {{t|tr|yer ayırma}}
+* Ukrainian: {{t+|uk|бронюва́ти|impf}}, {{t|uk|забронюва́ти|pf}}, {{t|uk|резервува́ти|impf|pf}}, {{t|uk|зарезервува́ти|pf}}, {{t|uk|замовля́ти|impf}}, {{t|uk|замо́вити|pf}}
+* Vietnamese: {{t|vi|đặt chỗ}}, {{t|vi|giữ chỗ}}
+* Welsh: {{t+|cy|cadw}}
+* Zazaki: {{t|zza|ca abırnen}}, {{t|zza|weseynen}}
+{{trans-bottom}}
+
+{{trans-top|to write down, register, record}}
+* Afrikaans: {{t|af|neerskryf}}
+* Albanian: {{t+|sq|ruaj}}
+* Bulgarian: {{t+|bg|записвам}}
+* Catalan: {{t+|ca|anotar}}
+* Danish: {{t|da|nedskrive}}, {{t|da|notere}}, {{t|da|bogføre}}
+* Dutch: {{t|nl|te boek stellen}}, {{t+|nl|noteren}}
+* Finnish: {{t|fi|kirjoittaa ylös}}, {{t+|fi|kirjata}}, {{t|fi|[[kirjoittaa]] [[muistiin]]}}, {{t+|fi|rekisteröidä}}
+* Galician: {{t|gl|anotar}}
+* German: {{t+|de|notieren}}, {{t+|de|schreiben}}
+* Greek: {{t+|el|γράφω}}, {{t+|el|καταχωρώ}}, {{t+|el|σημειώνω}}
+* Hindi: {{t+|hi|पंजीकरण|m}}
+* Hungarian: {{t+|hu|könyvel}}, {{t+|hu|elkönyvel}}, {{t+|hu|lekönyvel}}
+* Italian: {{t+|it|annotare}}, {{t+|it|trascrivere}}
+* Japanese: {{t|ja|[[記入]]する|tr=きにゅうする, kinyū suru}}
+* Macedonian: {{t|mk|внесува}}, {{t|mk|запишува}}, {{t|mk|заведува}}
+* Norwegian: {{t|no|notere}}, {{t|no|nedskrive}}
+* Polish: {{t|pl|księgować|impf}}, {{t|pl|zaksięgować|pf}}, {{t+|pl|spisywać|impf}}, {{t+|pl|spisać|pf}}
+* Portuguese: {{t+|pt|anotar}}
+* Slovak: {{t|sk|zaznačiť}}, {{t|sk|zaknihovať}}
+* Spanish: {{t+|es|anotar}}
+* Swedish: {{t+|sv|bokföra}}, {{t+|sv|skriva in}}
+{{trans-bottom}}
+
+{{trans-top|to record the details of an offender}}
+* Arabic: {{t-check|ar|يعاقب}}
+* Dutch: {{t+check|nl|beboeten}}
+* Finnish: {{t+|fi|rekisteröidä}}
+* Galician: {{t-check|gl|multar}}
+* German: {{t+check|de|bestrafen}}
+* Hungarian: {{t+|hu|felír}}
+* Italian: {{t+check|it|ammonire}}
+* Japanese: {{t|ja|[[調書]]を[[取る]]|tr=ちょうしょをとる, chōsho o toru}}
+* Portuguese: {{t+|pt|multar}}
+* Spanish: {{t+|es|fichar}}, {{t|es|prontuariar}}
+* Welsh: {{t+check|cy|cosbi}}, {{t+check|cy|bwcio}}
+{{trans-bottom}}
+
+{{trans-top|sports: to issue with a caution}}
+* Finnish: {{t+|fi|varoittaa}}, {{t|fi|[[antaa]] [[varoitus]]}}
+* Hungarian: {{t|hu|[[sárga]] [[lapot]] [[ad]]}}
+* Italian: {{t+|it|ammonire}}
+* Vietnamese: {{t|vi|phạt thẻ vàng}}
+{{trans-bottom}}
+
+<!--Note: add SLANG terms to this table, where these exist-->
+{{trans-top|slang: to travel very fast}}
+* Dutch: {{t+|nl|boeken}}, {{t+|nl|vlammen}}
+* Finnish: {{t+|fi|luukuttaa}}
+* German: {{t+|de|rasen}}
+* Hungarian: {{t+|hu|száguld}}
+* Japanese: {{t|ja|[[スピード]]を[[出す]]|tr=supīdo wo dasu}}, {{t+|ja|飛ばす|tr=とばす, tobasu}}
+* Vietnamese: {{t+|vi|phóng}}
+{{trans-bottom}}
+
+{{trans-top|to record bets as bookmaker}}
+* Finnish: {{t|fi|[[pitää]] [[kirja]]a}}
+{{trans-bottom}}
+
+{{trans-top|to receive the highest grade in a class}}
+* Hungarian: {{t|hu|[[legjobbként]] [[végez]]}}
+{{trans-bottom}}
+
+{{trans-top|slang: to leave}}
+* Finnish: {{t|fi|nostaa kytkintä}}
+* Hungarian: {{t+|hu|lelép}}
+* Vietnamese: {{t+|vi|chuồn}}
+{{trans-bottom}}
+
+{{checktrans-top}}
+* Volapük: {{qualifier|1}} {{t+check|vo|resärfön}}
+{{trans-bottom}}

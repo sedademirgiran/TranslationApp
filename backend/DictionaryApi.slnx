@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="DictionaryApi.Api/DictionaryApi.Api.csproj" />
+  <Project Path="DictionaryApi.Application/DictionaryApi.Application.csproj" />
+  <Project Path="DictionaryApi.Domain/DictionaryApi.Domain.csproj" />
+  <Project Path="DictionaryApi.Infrastructure/DictionaryApi.Infrastructure.csproj" />
+  <Project Path="DictionaryApi.Tests/DictionaryApi.Tests.csproj" />
+</Solution>

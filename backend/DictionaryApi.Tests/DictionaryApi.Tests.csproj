@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Gerçek API yanıt örnekleri (Free Dictionary, MyMemory, Wiktionary) -->
+    <None Update="Samples\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Samples\*.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DictionaryApi.Domain\DictionaryApi.Domain.csproj" />
+    <ProjectReference Include="..\DictionaryApi.Application\DictionaryApi.Application.csproj" />
+    <ProjectReference Include="..\DictionaryApi.Infrastructure\DictionaryApi.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

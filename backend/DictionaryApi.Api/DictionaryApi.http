@@ -1,0 +1,34 @@
+@host = http://localhost:5000
+
+### İngilizce → Türkçe
+GET {{host}}/api/words/lookup?text=bank&from=en&to=tr
+
+### Türkçe → İngilizce
+GET {{host}}/api/words/lookup?text=kitap&from=tr&to=en
+
+### Günün kelimesi
+GET {{host}}/api/words/daily
+
+### Defterim
+GET {{host}}/api/notebook
+
+### Deftere kaydet
+POST {{host}}/api/notebook
+Content-Type: application/json
+
+{ "word": "bank", "language": "en", "translation": "banka" }
+
+### Geçmiş
+GET {{host}}/api/history
+
+### Önbelleği temizle
+DELETE {{host}}/api/cache
+
+### Kelimeyi geçmişten sil
+DELETE {{host}}/api/history/bank?from=en
+
+### Tüm geçmişi temizle
+DELETE {{host}}/api/history
+
+### Defterden çıkar
+DELETE {{host}}/api/notebook/1
