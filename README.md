@@ -1,26 +1,5 @@
 # EN-TR Sözlük
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
-![.NET 10](https://img.shields.io/badge/.NET%2010-512BD4?logo=dotnet&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?logo=sharp&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core%20Web%20API-512BD4?logo=dotnet&logoColor=white)
-![EF Core](https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?logo=dotnet&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server%20LocalDB-CC2927?logo=microsoftsqlserver&logoColor=white)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?logo=swagger&logoColor=black)
-![xUnit](https://img.shields.io/badge/xUnit-5C2D91)
-![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
-![License: MIT](https://img.shields.io/badge/Lisans-MIT-yellow)
-
-| Katman | Kullanılan teknolojiler |
-|---|---|
-| Mobil uygulama | Flutter, Dart, Provider (durum yönetimi), Material 3 |
-| Backend | C#, ASP.NET Core Web API (.NET 10), Clean Architecture |
-| Veritabanı | SQL Server LocalDB, Entity Framework Core (code-first, migrations) |
-| API ve test | REST/JSON, Swagger (OpenAPI), xUnit |
-| Harici servisler | Free Dictionary API, Wiktionary, Wikimedia Commons, MyMemory |
-| Araçlar | Visual Studio 2026, VS Code, Git, GitHub |
-
 İngilizce–Türkçe sözlük ve kelime öğrenme uygulaması. Aranan kelimenin Türkçe
 karşılıkları, İngilizce tanımları, okunuşu, sesli telaffuzu, örnek cümleleri ve
 eş/zıt anlamlıları tek ekranda gösterilir. Kelimeler deftere kaydedilir, bakılan
